@@ -12,30 +12,32 @@
   ],
   "homepage": "https://github.com/bytic/notifier-builder",
   "require": {
-    "php": "^8.1",
     "bytic/console": "^1.0",
+    "bytic/mail-templates": "^1.0|^2.0",
     "bytic/models-smart-properties": "^1.0|^2.0",
     "bytic/notifier": "^1.0|^2.0",
     "bytic/orm": "^0.9 || ^1.0|^2.0",
     "bytic/orm-behaviors": "^0.9 || ^1.0|^2.0",
     "bytic/orm-filters": "^0.9 || ^1.0|^2.0",
     "bytic/package-base": "^1.0|^2.0",
-    "bytic/mail-templates": "^1.0|^2.0",
-    "bytic/translation": "^0.9 || ^1.0|^2.0"
+    "bytic/translation": "^0.9 || ^1.0|^2.0",
+    "php": "^8.4",
+    "symfony/console": "^6.4|^7.0|^8.0"
   },
   "require-dev": {
-    "bytic/application": "^1.0 || ^2.0",
     "bytic/admin-base": "^1.0|^2.0",
+    "bytic/application": "^1.0 || ^2.0",
     "bytic/controllers": "^1.0 || ^2.0",
     "bytic/controllers-extra": "^1.0 || ^2.0",
-    "bytic/form": "^1.0||^2.0",
     "bytic/dispatcher": "^1.0 || ^2.0",
-    "bytic/migrations": "^0.12||^0.13",
-    "bytic/phpqatools": "^1.0",
-    "bytic/staging": "^1.0|^2.0"
+    "bytic/form": "^1.0||^2.0",
+    "bytic/migrations": "^0.13",
+    "bytic/staging": "^1.0|^2.0",
+    "friendsofphp/php-cs-fixer": "^3.0",
+    "mockery/mockery": "^1.6",
+    "phpunit/phpunit": "^13.0",
+    "symfony/cache": "^6.4|^7.0|^8.0"
   },
-  "minimum-stability": "dev",
-  "prefer-stable": true,
   "autoload": {
     "classmap": [
       "legacy"
@@ -51,11 +53,11 @@
     }
   },
   "config": {
-    "allow-plugins": {
-      "dealerdirect/phpcodesniffer-composer-installer": true,
-      "ergebnis/composer-normalize": true,
-      "phpstan/extension-installer": true,
-      "bytic/phpqatools": true
-    }
+    "sort-packages": true,
+    "allow-plugins": {}
+  },
+  "scripts": {
+    "test": "phpunit",
+    "lint": "php-cs-fixer fix --dry-run --diff"
   }
 }

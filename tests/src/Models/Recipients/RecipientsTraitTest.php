@@ -12,7 +12,7 @@ use ByTIC\NotifierBuilder\Tests\AbstractTest;
  */
 class RecipientsTraitTest extends AbstractTest
 {
-    public function testGetTypes()
+    public function testGetTypes(): void
     {
         $repository = $this->newRepository();
         $types = $repository->getTypes();
@@ -22,10 +22,7 @@ class RecipientsTraitTest extends AbstractTest
         self::assertInstanceOf(Single::class, $types['single']);
     }
 
-    /**
-     * @return array
-     */
-    public function generateNotificationNameData()
+    public static function generateNotificationNameData(): array
     {
         $base = '\ByTIC\NotifierBuilder\Tests\Fixtures\Models\\';
 
