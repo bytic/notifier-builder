@@ -4,7 +4,7 @@ A notifications bundle for Bytic framework
 ## Requirements
 
 - PHP 8.4 or newer
-- Symfony Console 8
+- Symfony Console and Cache 6.4, 7, or 8
 
 Install the package with Composer:
 
