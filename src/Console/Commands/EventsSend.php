@@ -21,7 +21,7 @@ class EventsSend extends Command
 {
     public const NAME = 'notifier-builder:events:send';
 
-    protected function configure()
+    protected function configure(): void
     {
         parent::configure();
         $this->setName(static::NAME);
