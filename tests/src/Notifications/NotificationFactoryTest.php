@@ -6,39 +6,31 @@ use ByTIC\Notifications\Notification;
 use ByTIC\Notifier\Notifications\NotificationFactory;
 use ByTIC\NotifierBuilder\Tests\AbstractTest;
 use ByTIC\NotifierBuilder\Tests\Fixtures\Library\Application;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Class NotificationFactoryTest.
  */
 class NotificationFactoryTest extends AbstractTest
 {
-    public function testCreateWithOneParam()
+    public function testCreateWithOneParam(): void
     {
         app()->set('app', new Application());
 
         $notification = NotificationFactory::create('fundraising-page', 'pending', 'org_supporters', ['789']);
 
         self::assertInstanceOf(Notification::class, $notification);
-        self::assertSame($notification->param, '789');
+        self::assertSame('789', $notification->param);
     }
 
-    /**
-     * @param $class
-     * @param $recipient
-     * @param $target
-     * @param $trigger
-     * @dataProvider generateNotificationNameData
-     */
-    public function testGenerateNotificationName($class, $target, $trigger, $recipient)
+    #[DataProvider('generateNotificationNameData')]
+    public function testGenerateNotificationName(string $class, string $target, string $trigger, string $recipient): void
     {
         app()->set('app', new Application());
         self::assertSame($class, NotificationFactory::generateNotificationName($target, $trigger, $recipient));
     }
 
-    /**
-     * @return array
-     */
-    public function generateNotificationNameData()
+    public static function generateNotificationNameData(): array
     {
         return [
             [

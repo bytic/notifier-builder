@@ -1,6 +1,28 @@
 # notifier-builder
 A notifications bundle for Bytic framework
 
+## Requirements
+
+- PHP 8.4 or newer
+- Symfony Console 8
+
+Install the package with Composer:
+
+```sh
+composer require bytic/notifier-builder
+```
+
+## Development
+
+Install the development dependencies and run the test suite:
+
+```sh
+composer install
+composer test
+```
+
+Check formatting with `composer lint`.
+
 
 #### Inspiration
 * https://www.courier.com/

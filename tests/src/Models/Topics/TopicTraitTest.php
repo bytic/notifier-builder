@@ -16,7 +16,7 @@ use Nip\Records\RecordManager;
  */
 class TopicTraitTest extends AbstractTest
 {
-    public function testFireEvent()
+    public function testFireEvent(): void
     {
         $eventMock = Mockery::mock(Event::class)->shouldAllowMockingProtectedMethods()->makePartial();
         $eventsMock = Mockery::mock(Events::class)->shouldAllowMockingProtectedMethods()->makePartial();

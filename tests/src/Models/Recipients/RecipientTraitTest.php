@@ -14,13 +14,13 @@ use Nip\Records\Locator\ModelLocator;
  */
 class RecipientTraitTest extends AbstractTest
 {
-    public function testIsActive()
+    public function testIsActive(): void
     {
         $recipient = new Recipient();
         self::assertFalse($recipient->isActive());
     }
 
-    public function testGetNotificationMessage()
+    public function testGetNotificationMessage(): void
     {
         $recipient = new Recipient();
         $recipient->id_topic = 7;

@@ -13,7 +13,7 @@ use ByTIC\NotifierBuilder\Tests\AbstractTest;
  */
 class EventsTraitTest extends AbstractTest
 {
-    public function testGetStatuses()
+    public function testGetStatuses(): void
     {
         $repository = $this->newRepository();
         $statuses = $repository->getStatuses();
@@ -24,13 +24,13 @@ class EventsTraitTest extends AbstractTest
         self::assertInstanceOf(Skipped::class, $statuses['skipped']);
     }
 
-    public function testGetTable()
+    public function testGetTable(): void
     {
         $repository = $this->newRepository();
         self::assertSame('notifications-events', $repository->getTable());
     }
 
-    protected function newRepository()
+    protected function newRepository(): Events
     {
         $repository = new Events();
 

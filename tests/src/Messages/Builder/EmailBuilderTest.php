@@ -13,7 +13,7 @@ use PHPUnit\Framework\TestCase;
  */
 class EmailBuilderTest extends TestCase
 {
-    public function test_generateContent()
+    public function test_generateContent(): void
     {
 //        $notification = new OrgSupportersNotification();
         $message = new Template();

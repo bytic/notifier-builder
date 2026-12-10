@@ -1,26 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.3/phpunit.xsd"
-         backupGlobals="false"
-         backupStaticAttributes="false"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/13.0/phpunit.xsd"
          colors="true"
-         convertErrorsToExceptions="true"
-         convertNoticesToExceptions="true"
-         convertWarningsToExceptions="true"
          bootstrap="tests/bootstrap.php"
          failOnRisky="true"
          failOnWarning="true"
          stopOnError="false"
-         stopOnFailure="false"
-         verbose="true">
-  <coverage processUncoveredFiles="true">
+         stopOnFailure="false">
+  <source>
     <include>
       <directory suffix=".php">./src</directory>
     </include>
     <exclude>
       <directory>./src/Resources</directory>
     </exclude>
-  </coverage>
+  </source>
+  <coverage includeUncoveredFiles="true"/>
   <testsuites>
     <testsuite name="ByTIC Framework Test Suite">
       <directory suffix="Test.php">./tests</directory>
