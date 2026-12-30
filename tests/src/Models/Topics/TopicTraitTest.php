@@ -24,6 +24,7 @@ class TopicTraitTest extends AbstractTest
         $eventMock->shouldReceive('getManager')->andReturn($eventsMock);
         $eventMock->shouldReceive('save')->once();
         $eventsMock->shouldReceive('getNew')->andReturn($eventMock);
+        $eventsMock->shouldReceive('hasField')->with('id_item')->andReturn(false);
 
         ModelLocator::set(Events::class, $eventsMock);
 
@@ -36,5 +37,6 @@ class TopicTraitTest extends AbstractTest
         $event = $topic->fireEvent($model);
 
         self::assertSame('pending', $event->getAttribute('status'));
+        self::assertSame('test-model', $event->getAttribute('target_type'));
     }
 }
