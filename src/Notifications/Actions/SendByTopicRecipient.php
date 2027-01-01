@@ -93,6 +93,9 @@ class SendByTopicRecipient
         return $this;
     }
 
+    /**
+     * @return int How many notifications were sent
+     */
     public function send()
     {
         $recipient = $this->getRecipient();
@@ -106,14 +109,41 @@ class SendByTopicRecipient
         $dispatcher = new Dispatcher(ChannelManager::instance());
         $delivery = new Delivery();
         foreach ($notifiables as $notifiable) {
-            foreach ($notification->via($notifiable) ?: [] as $channel) {
-                $message = $notification instanceof TemplateNotification
-                    ? $notification->usingChannel($channel)
-                    : $notification;
-                $delivery->attempt(fn () => $dispatcher->sendNow([$notifiable], $message, [$channel]));
+            $messages = [];
+            $delivery->attempt(function () use ($notification, $notifiable, &$messages): int {
+                $messages = $this->messages($notification, $notifiable);
+
+                return 0;
+            });
+            foreach ($messages as [$channel, $message]) {
+                $delivery->attempt(static function () use ($dispatcher, $notifiable, $message, $channel): void {
+                    $dispatcher->sendNow([$notifiable], $message, [$channel]);
+                });
             }
         }
-        $delivery->finish();
+
+        return $delivery->finish();
+    }
+
+    /**
+     * @return array<int, array{string, Notification}> The channel of bytic/notifier and what to send through it
+     */
+    private function messages($notification, $notifiable): array
+    {
+        $messages = [];
+        if ($notification instanceof TemplateNotification) {
+            // Two channels of the recipient can go through the same one, each with its own template
+            foreach ($notification->channels() as $name => $channel) {
+                $messages[] = [$channel, $notification->usingChannel($name)];
+            }
+
+            return $messages;
+        }
+        foreach ($notification->via($notifiable) ?: [] as $channel) {
+            $messages[] = [$channel, $notification];
+        }
+
+        return $messages;
     }
 
     /**

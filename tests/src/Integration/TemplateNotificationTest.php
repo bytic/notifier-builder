@@ -11,6 +11,7 @@ use ByTIC\NotifierBuilder\Notifications\NotificationFactory;
 use ByTIC\NotifierBuilder\Notifications\TemplateNotification;
 use ByTIC\NotifierBuilder\NotifierBuilder;
 use ByTIC\NotifierBuilder\Recipients\Models\Recipient;
+use ByTIC\NotifierBuilder\Tests\Fixtures\Notifications\Orders\Shipped\CustomersNotification;
 use ByTIC\NotifierBuilder\Utility\NotifierBuilderModels;
 use Nip\Collection;
 use Psr\Log\AbstractLogger;
@@ -94,6 +95,9 @@ class TemplateNotificationTest extends DatabaseTestCase
 
         self::assertSame([['target' => 'shop::orders']], self::rows('SELECT target FROM `notifications-topics`'));
         self::assertSame('sent', NotifierBuilder::send(self::order(), 'paid')->getStatus()->getName());
+
+        $target = NotifierBuilderModels::topics()->findOneByParams([])->getTarget();
+        self::assertInstanceOf(CustomersNotification::class, NotificationFactory::create($target, 'shipped', 'customer'));
     }
 
     public function testEachChannelHasItsTemplate(): void
@@ -156,6 +160,38 @@ class TemplateNotificationTest extends DatabaseTestCase
 
         self::assertSame('sent', $event->getStatus()->getName());
         self::assertCount(2, self::rows('SELECT id FROM emails'));
+    }
+
+    public function testRecipientWithoutChannelDoesNotHideAnError(): void
+    {
+        self::configure(['topics' => ['orders' => ['hidden' => [
+            'customer' => ['channels' => ['in_app'], 'content' => 'Sent'],
+            'subscribers' => ['channels' => ['sms'], 'content' => 'Sent'],
+        ]]]]);
+        $this->sync();
+        $this->notifier->error = new \RuntimeException('No credit');
+        $event = NotifierBuilder::fire(self::order(), 'hidden');
+
+        $this->expectExceptionMessage('No credit');
+        $event->send();
+    }
+
+    public function testChannelsThatShareATransportKeepTheirTemplates(): void
+    {
+        self::configure(['channels' => ['push' => 'chat', 'in_app' => 'chat'], 'topics' => ['orders' => ['shared' => [
+            'customer' => ['channels' => ['push', 'in_app'], 'templates' => [
+                'push' => ['subject' => 'Push', 'content' => 'Push'],
+                'in_app' => ['subject' => 'In app', 'content' => 'In app'],
+            ]],
+        ]]]]);
+        $this->sync();
+        NotifierBuilder::send(self::order(), 'shared');
+        self::configure(['channels' => ['push' => 'push', 'in_app' => null]]);
+
+        self::assertSame(
+            ['Push', 'In app'],
+            array_map(fn (array $sent) => $sent[0]->getSubject(), $this->notifier->sent)
+        );
     }
 
     public function testErrorIsThrownWhenNobodyGotTheNotification(): void

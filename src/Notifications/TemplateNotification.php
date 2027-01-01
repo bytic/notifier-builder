@@ -21,6 +21,8 @@ class TemplateNotification extends Notification
 
     /**
      * Each channel has its own template, and toSymfony() does not get the channel from bytic/notifier.
+     *
+     * @param string $channel A channel of the recipient, such as "sms"
      */
     public function usingChannel(string $channel): static
     {
@@ -30,16 +32,24 @@ class TemplateNotification extends Notification
         return $notification;
     }
 
-    public function via($notifiable)
+    /**
+     * @return array<string, string> The channel of bytic/notifier for each channel of the recipient
+     */
+    public function channels(): array
     {
         $channels = $this->getRecipient()?->getChannelsArray() ?: [ChannelsEnum::EMAIL->value];
 
-        return array_values(array_intersect_key(PackageConfig::channels(), array_flip($channels)));
+        return array_intersect_key(PackageConfig::channels(), array_flip($channels));
+    }
+
+    public function via($notifiable)
+    {
+        return array_values($this->channels());
     }
 
     public function toSymfony($notifiable): SymfonyNotification
     {
-        $name = array_search($this->channel, PackageConfig::channels(), true) ?: ChannelsEnum::EMAIL->value;
+        $name = $this->channel ?? ChannelsEnum::EMAIL->value;
         $builder = $this->generateMessageBuilder();
         $builder->setNotificationTemplate($this->getNotificationMessage($name));
 

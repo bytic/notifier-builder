@@ -25,7 +25,10 @@ class EventsSend extends Command
 
     private int $limit = self::LIMIT;
 
-    private int $lastId = 0;
+    /**
+     * @var int[]
+     */
+    private array $tried = [];
 
     protected function configure(): void
     {
@@ -51,21 +54,22 @@ class EventsSend extends Command
     {
         $rows = 0;
         $failed = 0;
-        $this->lastId = 0;
+        $this->tried = [];
         do {
-            $previousId = $this->lastId;
+            $found = false;
             foreach ($this->getNextEvents() as $event) {
-                if ((int) $event->id <= $this->lastId) {
+                if (\in_array((int) $event->id, $this->tried, true)) {
                     continue;
                 }
-                $this->lastId = (int) $event->id;
+                $found = true;
+                $this->tried[] = (int) $event->id;
                 $this->sendEvent($event) ? ++$rows : ++$failed;
                 if ($rows >= $this->limit || $failed >= 10 * $this->limit) {
                     return $rows;
                 }
             }
             // Events that fail stay pending, so look behind them
-        } while ($this->lastId > $previousId);
+        } while ($found);
 
         return $rows;
     }
@@ -83,9 +87,13 @@ class EventsSend extends Command
         }
 
         $params = [];
-        $params['where'][] = ['`id` > ?', $this->lastId];
+        if ([] !== $this->tried) {
+            $params['where'][] = ['`id` NOT IN ?', $this->tried];
+        }
         $params['where'][] = ['`status` = \'pending\' '];
         $params['where'][] = ['`id_topic` IN ?', $topicIds];
+        // An event that fails goes to the end, so that the next run starts with the others
+        $params['order'] = [['modified', 'ASC'], ['id', 'ASC']];
         $params['limit'] = $this->limit;
 
         return NotifierBuilderModels::events()->findByParams($params);
@@ -98,16 +106,31 @@ class EventsSend extends Command
     {
         $output = 'send event ['.$event->id.']';
         try {
-            $event->send();
+            $sent = $event->send();
             $output .= '['.$event->getStatus()->getName().']';
             $this->info($output);
 
-            return 1;
+            // A skipped event is not sent
+            return false === $sent ? 0 : 1;
         } catch (\Throwable $exception) {
             $output .= ' [ERROR SENDING: '.$exception->getMessage().']';
             $this->error($output);
+            $this->moveToTheEnd($event);
         }
 
         return 0;
+    }
+
+    /**
+     * @param Event $event
+     */
+    private function moveToTheEnd($event): void
+    {
+        try {
+            $event->setModelTimeAttribute('modified');
+            $event->save();
+        } catch (\Throwable $exception) {
+            $this->error('event ['.$event->id.'] keeps its place: '.$exception->getMessage());
+        }
     }
 }

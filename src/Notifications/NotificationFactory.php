@@ -3,6 +3,7 @@
 namespace ByTIC\NotifierBuilder\Notifications;
 
 use ByTIC\NotifierBuilder\Recipients\Models\RecipientTrait;
+use ByTIC\NotifierBuilder\Topics\Dto\TopicTarget;
 
 /**
  * Class NotificationFactory.
@@ -16,6 +17,11 @@ class NotificationFactory extends \ByTIC\Notifier\Notifications\NotificationFact
      */
     public static function create($target, $trigger, $recipient, $params = [])
     {
+        // "shop::orders" is a topic of one of several applications, and its classes are named after "orders"
+        $separator = strrpos((string) $target, TopicTarget::NAMESPACE_SEPARATOR);
+        if (false !== $separator) {
+            $target = substr((string) $target, $separator + \strlen(TopicTarget::NAMESPACE_SEPARATOR));
+        }
         if (!class_exists(static::generateNotificationName($target, $trigger, $recipient))) {
             return new TemplateNotification();
         }

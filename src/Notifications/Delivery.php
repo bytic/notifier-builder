@@ -26,20 +26,27 @@ final class Delivery
      */
     private array $errors = [];
 
+    /**
+     * @param callable $send It returns 0 if there was nobody to send to
+     */
     public function attempt(callable $send): void
     {
         try {
-            $send();
-            ++$this->sent;
+            if (0 !== $send()) {
+                ++$this->sent;
+            }
         } catch (\Throwable $error) {
             $this->errors[] = $error;
         }
     }
 
-    public function finish(): void
+    /**
+     * @return int How many attempts reached somebody
+     */
+    public function finish(): int
     {
         if ([] === $this->errors) {
-            return;
+            return $this->sent;
         }
         if (0 === $this->sent) {
             throw $this->mostImportant();
@@ -47,6 +54,8 @@ final class Delivery
         foreach ($this->errors as $error) {
             self::log($error);
         }
+
+        return $this->sent;
     }
 
     /**

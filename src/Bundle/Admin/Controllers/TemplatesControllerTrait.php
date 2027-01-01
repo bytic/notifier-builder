@@ -29,6 +29,13 @@ trait TemplatesControllerTrait
         $item = $this->getModelFromRequest();
         if (!method_exists(parent::class, 'view')) {
             $form = $this->getModelForm($item, 'view');
+            $form->addHidden('_token');
+            $form->getElement('_token')->setValue(
+                app('security.csrf.token_manager')->getToken('notification-template')->getValue()
+            );
+            if ($form->submited()) {
+                $this->denyInvalidCsrfToken('notification-template');
+            }
             if ($form->execute()) {
                 $this->redirect($item->getURL());
             }

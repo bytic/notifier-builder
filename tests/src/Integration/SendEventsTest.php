@@ -8,6 +8,7 @@ use ByTIC\NotifierBuilder\Console\Commands\EventsSend;
 use ByTIC\NotifierBuilder\Events\Actions\Create\FireEventByTargetTrigger;
 use ByTIC\NotifierBuilder\NotifierBuilder;
 use Nip\Records\Locator\ModelLocator;
+use Psr\Log\NullLogger;
 use Symfony\Component\Console\Tester\CommandTester;
 
 class SendEventsTest extends DatabaseTestCase
@@ -70,6 +71,46 @@ class SendEventsTest extends DatabaseTestCase
         $tester->execute([]);
         self::assertStringContainsString('Sent [1] events', $tester->getDisplay());
         self::assertCount(3, self::rows('SELECT id FROM emails'));
+    }
+
+    public function testEventsThatAlwaysFailDoNotBlockTheOthers(): void
+    {
+        $this->topic('broken');
+        $this->topic('shipped');
+        foreach (range(1, 10) as $i) {
+            NotifierBuilder::fire(self::order(), 'broken');
+        }
+        NotifierBuilder::fire(self::order(), 'shipped');
+        self::pdo()->exec("UPDATE `notifications-events` SET modified = '2020-01-01 00:00:00'");
+
+        // A run with this limit gives up after ten events
+        (new CommandTester(new EventsSend()))->execute(['--limit' => 1]);
+        $tester = new CommandTester(new EventsSend());
+        $tester->execute(['--limit' => 1]);
+        self::assertStringContainsString('Sent [1] events', $tester->getDisplay());
+    }
+
+    public function testSkippedEventsDoNotCountForTheLimit(): void
+    {
+        $this->topic('shipped');
+        NotifierBuilder::fire(self::order(), 'shipped');
+        self::pdo()->exec('UPDATE `notifications-events` SET target_id = 99');
+        NotifierBuilder::fire(self::order(), 'shipped');
+
+        $tester = new CommandTester(new EventsSend());
+        $tester->execute(['--limit' => 1]);
+        self::assertStringContainsString('Sent [1] events', $tester->getDisplay());
+        self::assertCount(1, self::rows('SELECT id FROM emails'));
+    }
+
+    public function testChannelsThatFailForOnePersonDoNotStopTheOthers(): void
+    {
+        $this->topic('refused', 'subscriber');
+        app()->set('log', new NullLogger());
+        $event = NotifierBuilder::send(self::order(), 'refused');
+
+        self::assertSame('sent', $event->getStatus()->getName());
+        self::assertCount(1, self::rows('SELECT id FROM emails'));
     }
 
     public function testEventOfADeletedRecordIsSkipped(): void

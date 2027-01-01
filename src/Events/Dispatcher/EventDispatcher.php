@@ -62,15 +62,18 @@ class EventDispatcher
     /**
      * @param RecipientTrait $recipient
      *
+     * @return int How many notifications were sent
+     *
      * @throws NotificationModelNotFoundException
      * @throws NotificationRecipientModelNotFoundException
      */
     public function dispatchForRecipient($recipient)
     {
         if (true !== $recipient->isActive()) {
-            return;
+            return 0;
         }
-        SendByTopicRecipient::fromEvent($this->getEvent())
+
+        return SendByTopicRecipient::fromEvent($this->getEvent())
             ->withRecipient($recipient)
             ->send();
     }

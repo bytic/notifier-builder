@@ -12,7 +12,8 @@
 - The option `--limit` of `notifier-builder:events:send`.
 - A record that receives notifications needs only the trait `Notifiable`, not `IsRecipientTrait` too, and the getter can
   return a list.
-- The admin pages work on the `AbstractAdminController` of `bytic/common`, without more code.
+- The admin pages work on the `AbstractAdminController` of `bytic/common`, without more code. The form of a template is
+  protected with a CSRF token there.
 - Tests with a real database, for PHP 8.3 to 8.5 and Symfony 6.4 to 8.
 
 ### Changed
@@ -26,6 +27,8 @@
 ### Fixed
 
 - `notifier-builder:events:send` failed when there were no topics, and when the console had no request.
+- A skipped event was counted as sent.
+- Topics with a namespace did not find the notification classes of the application.
 - Ten events that failed kept all later ones from being sent, and a PHP error in one stopped the command.
 - An event whose record was deleted crashed. It is skipped now.
 - `SendByTopicRecipient` without an event crashed.
