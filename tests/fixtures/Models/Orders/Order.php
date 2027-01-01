@@ -37,6 +37,14 @@ class Order extends Record implements ProvidesMergeFields
         return $office;
     }
 
+    /**
+     * @return Record[]
+     */
+    public function getBranch(): array
+    {
+        return [$this->getOffice()];
+    }
+
     public function getMissing(): ?Customer
     {
         return null;

@@ -280,6 +280,14 @@ class TemplateNotificationTest extends DatabaseTestCase
         NotifierBuilder::deliver(self::order(), 'unpaid');
     }
 
+    public function testListOfRecordsWithoutTheTrait(): void
+    {
+        self::configure(['topics' => ['orders' => ['opened' => ['branch' => ['subject' => 'Open', 'content' => 'x']]]]]);
+
+        self::assertSame(1, NotifierBuilder::deliver(self::order(), 'opened'));
+        self::assertSame([['to' => 'office@example.com']], self::rows('SELECT `to` FROM emails'));
+    }
+
     public function testRecordWithoutTheTraitButWithAnAddress(): void
     {
         $recipient = new Recipient();

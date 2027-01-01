@@ -109,6 +109,10 @@ class SendByTopicRecipient
         $dispatcher = new Dispatcher(ChannelManager::instance());
         $delivery = new Delivery();
         foreach ($notifiables as $notifiable) {
+            // A notification class of the application may need the record itself
+            if ($notification instanceof TemplateNotification) {
+                $notifiable = GenerateNotifiables::routable($notifiable);
+            }
             $messages = [];
             $delivery->attempt(function () use ($notification, $notifiable, &$messages): int {
                 $messages = $this->messages($notification, $notifiable);

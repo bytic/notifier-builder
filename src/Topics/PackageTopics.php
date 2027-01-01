@@ -39,7 +39,9 @@ final class PackageTopics
         $topics = [];
         foreach (self::$packages as $package) {
             foreach ($package() as $target => $triggers) {
-                $topics[$target] = ($topics[$target] ?? []) + $triggers;
+                foreach ($triggers as $trigger => $recipients) {
+                    $topics[$target][$trigger] ??= self::mergeRecipients([], (array) $recipients);
+                }
             }
         }
         foreach ($application as $target => $triggers) {

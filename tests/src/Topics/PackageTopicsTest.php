@@ -42,6 +42,16 @@ class PackageTopicsTest extends AbstractTest
         self::assertSame(['paid' => ['customer' => []]], $topics['orders']);
     }
 
+    public function testListOfRecipientsOfAPackage(): void
+    {
+        PackageTopics::add('shop', static fn () => ['orders' => ['paid' => ['customer', 'admins']]]);
+
+        self::assertSame(
+            ['customer' => []],
+            PackageTopics::mergedWith(['orders' => ['paid' => ['admins' => false]]])['orders']['paid']
+        );
+    }
+
     public function testApplicationTurnsOff(): void
     {
         self::assertSame(['closed'], array_keys(PackageTopics::mergedWith(['users' => ['registered' => false]])['users']));

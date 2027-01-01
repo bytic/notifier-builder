@@ -46,6 +46,21 @@ class GenerateNotifiables
         return $self;
     }
 
+    /**
+     * A record without the trait Notifiable gets its address from its "email". Anything else stays as it is.
+     */
+    public static function routable($notifiable)
+    {
+        if (!$notifiable instanceof Record
+            || method_exists($notifiable, 'routeNotificationFor')
+            || empty($notifiable->email)
+        ) {
+            return $notifiable;
+        }
+
+        return new OnDemandNotifiable((string) $notifiable->email, (string) ($notifiable->phone_number ?? ''));
+    }
+
     public function handle()
     {
         $notifiableModels =
@@ -61,15 +76,9 @@ class GenerateNotifiables
             if (is_iterable($notifiableModels) && !$notifiableModels instanceof Record) {
                 return $notifiableModels;
             }
-            if (is_object($notifiableModels) && method_exists($notifiableModels, 'routeNotificationFor')) {
-                return [$notifiableModels];
-            }
-
-            if ($notifiableModels instanceof Record && !empty($notifiableModels->email)) {
-                return [new OnDemandNotifiable(
-                    (string) $notifiableModels->email,
-                    (string) ($notifiableModels->phone_number ?? '')
-                )];
+            $notifiable = self::routable($notifiableModels);
+            if (is_object($notifiable) && method_exists($notifiable, 'routeNotificationFor')) {
+                return [$notifiable];
             }
 
             throw new \LogicException('Add the trait '.Notifiable::class.' to '.get_debug_type($notifiableModels).', so that it can get notifications.');
