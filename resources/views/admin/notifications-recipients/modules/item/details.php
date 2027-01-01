@@ -43,6 +43,15 @@ $topic = $item->getTopic();
         </td>
         <td class="value">
             <?= GenerateRecipientStatusLabel::for($item)->html(); ?>
+            <?php if ($activeToken = $this->get('activeToken')) { ?>
+                <form method="post" action="<?= htmlspecialchars($item->getURL()); ?>" class="d-inline">
+                    <input type="hidden" name="_token" value="<?= htmlspecialchars($activeToken); ?>">
+                    <button type="submit" name="active" value="<?= $item->isActive() ? 'no' : 'yes'; ?>"
+                            class="btn btn-sm btn-outline-primary">
+                        <?= NotifierBuilderModels::recipients()->getLabel($item->isActive() ? 'deactivate' : 'activate'); ?>
+                    </button>
+                </form>
+            <?php } ?>
         </td>
     </tr>
     </tbody>

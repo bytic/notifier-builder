@@ -189,7 +189,7 @@ class TemplatesController extends AbstractAdminController
 ```
 
 The pages are then at `/admin/notifications-topics`. `listModels()` comes with the `AbstractAdminController` of
-`bytic/common`.
+`bytic/common`. The page of a recipient has a button that turns the notification on or off.
 
 ## Development
 
