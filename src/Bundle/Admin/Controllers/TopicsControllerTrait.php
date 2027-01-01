@@ -21,14 +21,11 @@ trait TopicsControllerTrait
             [
                 'modelManager' => $this->getModelManager(),
                 'item' => $item,
-                'recipients' => $item->getRecipients()
+                'recipients' => $item->getRecipients(),
             ]
         );
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected function generateModelName(): string
     {
         return get_class(NotifierBuilderModels::topics());

@@ -18,11 +18,11 @@ use Nip\Records\Locator\ModelLocator;
 /**
  * Trait EventsTrait.
  *
- * @method Topic getTopic()
+ * @method Topic  getTopic()
  * @method Events getManager()
  *
- * @property int $id_topic
- * @property int $target_id
+ * @property int    $id_topic
+ * @property int    $target_id
  * @property string $target_type
  */
 trait EventTrait
@@ -43,7 +43,7 @@ trait EventTrait
     /**
      * @var Record|null
      */
-    protected $model = null;
+    protected $model;
 
     /**
      * @return bool
@@ -89,6 +89,7 @@ trait EventTrait
     public function populateFromTopic($topic)
     {
         $this->id_topic = $topic->id;
+
         return $this;
     }
 
@@ -105,6 +106,7 @@ trait EventTrait
             $this->target_id = $model->id;
             $this->target_type = $model->getManager()->getMorphName();
         }
+
         return $this;
     }
 
@@ -133,7 +135,7 @@ trait EventTrait
 
             return;
         }
-        throw new NotificationModelNotFoundException('Error finding item [' . $this->target_type . ' ' . $this->target_id . ']');
+        throw new NotificationModelNotFoundException('Error finding item ['.$this->target_type.' '.$this->target_id.']');
     }
 
     /**
@@ -144,9 +146,6 @@ trait EventTrait
         $this->model = $model;
     }
 
-    /**
-     * @return Record
-     */
     public function findModel(): ?Record
     {
         if (ModelLocator::has($this->target_type)) {

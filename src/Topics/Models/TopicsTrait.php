@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace ByTIC\NotifierBuilder\Topics\Models;
@@ -19,9 +20,6 @@ trait TopicsTrait
     use HasDatabaseConnectionTrait;
 
     /**
-     * @param $model
-     * @param $trigger
-     * @return bool|Event
      * @deprecated use FireEventByTargetTrigger action instead
      */
     public static function fireEvent($model, $trigger): bool|Event

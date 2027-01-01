@@ -8,14 +8,11 @@ use ByTIC\NotifierBuilder\Templates\Models\Template;
 use ByTIC\NotifierBuilder\Tests\Fixtures\Notifications\Fundraising_Pages\Pending\EmailBuilder;
 use PHPUnit\Framework\TestCase;
 
-/**
- *
- */
 class EmailBuilderTest extends TestCase
 {
-    public function test_generateContent(): void
+    public function testGenerateContent(): void
     {
-//        $notification = new OrgSupportersNotification();
+        //        $notification = new OrgSupportersNotification();
         $message = new Template();
         $message->content = 'TEMPLATE_CONTENT_TEST';
 

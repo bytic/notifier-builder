@@ -18,9 +18,6 @@ class Notification extends \ByTIC\Notifier\Notifications\Notification
     use Traits\HasNotificationMessage;
     use Traits\HasNotifiablesTrait;
 
-    /**
-     * {@inheritdoc}
-     */
     public function generateMessageBuilder($type = 'mail')
     {
         /** @var EmailBuilder $builder */

@@ -6,7 +6,6 @@ use ByTIC\NotifierBuilder\Events\Models\Event;
 use ByTIC\NotifierBuilder\Events\Models\Events;
 use ByTIC\NotifierBuilder\Tests\AbstractTest;
 use ByTIC\NotifierBuilder\Topics\Models\Topic;
-use Mockery;
 use Nip\Records\Locator\ModelLocator;
 use Nip\Records\Record;
 use Nip\Records\RecordManager;
@@ -18,8 +17,8 @@ class TopicTraitTest extends AbstractTest
 {
     public function testFireEvent(): void
     {
-        $eventMock = Mockery::mock(Event::class)->shouldAllowMockingProtectedMethods()->makePartial();
-        $eventsMock = Mockery::mock(Events::class)->shouldAllowMockingProtectedMethods()->makePartial();
+        $eventMock = \Mockery::mock(Event::class)->shouldAllowMockingProtectedMethods()->makePartial();
+        $eventsMock = \Mockery::mock(Events::class)->shouldAllowMockingProtectedMethods()->makePartial();
 
         $eventMock->shouldReceive('getManager')->andReturn($eventsMock);
         $eventMock->shouldReceive('save')->once();

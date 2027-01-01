@@ -23,7 +23,7 @@ trait JobsTrait
      */
     public function getStatusItemsDirectory()
     {
-        return __DIR__ . DIRECTORY_SEPARATOR . 'SendStatus';
+        return __DIR__.DIRECTORY_SEPARATOR.'SendStatus';
     }
 
     /**
@@ -31,7 +31,7 @@ trait JobsTrait
      */
     public function getStatusItemsRootNamespace()
     {
-        return __NAMESPACE__ . '\SendStatus\\';
+        return __NAMESPACE__.'\SendStatus\\';
     }
 
     protected function initRelations()
@@ -50,9 +50,6 @@ trait JobsTrait
         $this->belongsTo('Topic', ['class' => get_class(NotifierBuilderModels::topics()), 'fk' => 'topic_id']);
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected function injectParams(&$params = [])
     {
         $params['order'][] = ['id', 'ASC'];

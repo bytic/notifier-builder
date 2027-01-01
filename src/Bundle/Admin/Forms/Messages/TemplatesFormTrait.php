@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace ByTIC\NotifierBuilder\Bundle\Admin\Forms\Messages;
 
-/**
- *
- */
 trait TemplatesFormTrait
 {
     public function initialize(): void

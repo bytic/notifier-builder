@@ -31,29 +31,29 @@ class RecipientTraitTest extends AbstractTest
         self::assertInstanceOf(Template::class, $recipient->getNotificationMessage('mychannel'));
     }
 
-//    public function testSend()
-//    {
-//        $recipient = new Recipient();
-//
-//        $type = m::mock(Single::class)
-//            ->shouldReceive('sendEvent')->andReturn(1);
-//
-//        $recipients = m::mock(Recipients::class)
-//            ->shouldReceive('getType')->andReturn($type);
-//        $recipient->setManager($recipients);
-//
-//        $event = new Event();
-//
-//        $result = $recipient->sendEvent($event);
-//        self::assertTrue($result);
-//    }
+    //    public function testSend()
+    //    {
+    //        $recipient = new Recipient();
+    //
+    //        $type = m::mock(Single::class)
+    //            ->shouldReceive('sendEvent')->andReturn(1);
+    //
+    //        $recipients = m::mock(Recipients::class)
+    //            ->shouldReceive('getType')->andReturn($type);
+    //        $recipient->setManager($recipients);
+    //
+    //        $event = new Event();
+    //
+    //        $result = $recipient->sendEvent($event);
+    //        self::assertTrue($result);
+    //    }
 
-//    public function testGenerateNotificationName()
-//    {
-//        $recipient = new Recipient();
-//        $recipient->getRelation('Topic')->setResults()
-//
-//        $notificationName = $recipient->generateNotificationName();
-//        self::assertSame('', $notificationName);
-//    }
+    //    public function testGenerateNotificationName()
+    //    {
+    //        $recipient = new Recipient();
+    //        $recipient->getRelation('Topic')->setResults()
+    //
+    //        $notificationName = $recipient->generateNotificationName();
+    //        self::assertSame('', $notificationName);
+    //    }
 }

@@ -33,7 +33,7 @@ trait TemplatesTrait
     {
         $this->belongsTo('Topic', [
             'fk' => 'id_topic',
-            'class' => get_class(NotifierBuilderModels::topics())
+            'class' => get_class(NotifierBuilderModels::topics()),
         ]);
     }
 

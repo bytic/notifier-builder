@@ -46,9 +46,6 @@ trait RecipientsControllerTrait
         );
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected function generateModelName(): string
     {
         return get_class(NotifierBuilderModels::recipients());

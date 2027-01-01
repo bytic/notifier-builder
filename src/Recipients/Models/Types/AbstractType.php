@@ -19,7 +19,9 @@ abstract class AbstractType extends Generic
 {
     /**
      * @param Event $event
+     *
      * @return int
+     *
      * @throws NotificationRecipientModelNotFoundException
      * @throws NotificationModelNotFoundException
      */

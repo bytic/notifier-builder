@@ -42,7 +42,7 @@ trait TemplatesControllerTrait
             [
                 'modelManager' => $this->getModelManager(),
                 'item' => $item,
-                'nMergeFields' => $notification->generateMessageBuilder()->getMergeFields()
+                'nMergeFields' => $notification->generateMessageBuilder()->getMergeFields(),
             ]
         );
     }
@@ -52,9 +52,6 @@ trait TemplatesControllerTrait
         return DetailsForm::class;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected function generateModelName(): string
     {
         return get_class(NotifierBuilderModels::templates());
@@ -62,6 +59,7 @@ trait TemplatesControllerTrait
 
     /**
      * @param Template $item
+     *
      * @return bool
      */
     protected function checkItemAccess($item)
@@ -75,6 +73,7 @@ trait TemplatesControllerTrait
                 return false;
             }
         }
+
         return parent::checkItemAccess($item);
     }
 

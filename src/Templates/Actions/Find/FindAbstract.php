@@ -10,13 +10,9 @@ use ByTIC\NotifierBuilder\Templates\Models\Templates;
 use ByTIC\NotifierBuilder\Templates\Models\TemplateTrait;
 use ByTIC\NotifierBuilder\Topics\Models\Topic;
 use ByTIC\NotifierBuilder\Utility\NotifierBuilderModels;
-use Closure;
 use Nip\Records\AbstractModels\Record;
 use Nip\Records\RecordManager;
 
-/**
- *
- */
 abstract class FindAbstract
 {
     /**
@@ -28,13 +24,12 @@ abstract class FindAbstract
     protected ?string $recipient = null;
     protected ?string $channel = null;
 
-    protected ?Closure $validator = null;
+    protected ?\Closure $validator = null;
 
-    protected $default = null;
+    protected $default;
 
     /**
      * @param null $repositoryMessages
-     * @param null $repositoryRecipients
      */
     protected function __construct($repositoryMessages = null)
     {
@@ -47,12 +42,10 @@ abstract class FindAbstract
         $instance->setTopicId(self::formatTopic($topic));
         $instance->recipient = $recipient;
         $instance->channel = $channel;
+
         return $instance;
     }
 
-    /**
-     * @param int|null $topicId
-     */
     public function setTopicId(?int $topicId): void
     {
         $this->topicId = $topicId;
@@ -60,8 +53,6 @@ abstract class FindAbstract
 
     /**
      * @param int|string|Topic $topic
-     *
-     * @return int
      */
     protected static function formatTopic($topic): int
     {
@@ -76,13 +67,13 @@ abstract class FindAbstract
     }
 
     /**
-     * @param array $data
      * @return $this
      */
     public function orCreate(array $data = []): self
     {
         $this->orReturn(function () use ($data) {
             $data = $this->createMessageData($data);
+
             return MessageFactory::create($data);
         });
 
@@ -90,7 +81,8 @@ abstract class FindAbstract
     }
 
     /**
-     * @param null|Closure $default
+     * @param \Closure|null $default
+     *
      * @return $this
      */
     public function orReturn($default = null): self
@@ -100,10 +92,6 @@ abstract class FindAbstract
         return $this;
     }
 
-    /**
-     * @param array $data
-     * @return array
-     */
     protected function createMessageData(array $data = []): array
     {
         return array_merge($data, [
@@ -120,20 +108,19 @@ abstract class FindAbstract
     {
         $params = $this->findParams();
         $found = $this->repositoryMessages->findOneByParams($params);
+
         return $found ?: $this->getDefault();
     }
 
-    /**
-     * @return array
-     */
     protected function findParams(): array
     {
         $params = [];
-        /** @var Recipients $recipientsTable */
+        /* @var Recipients $recipientsTable */
         $params['where'] = [];
         $params['where'][] = ['`id_topic` = ?', $this->topicId];
         $params['where'][] = ['`recipient` = ?', $this->recipient];
         $params['where'][] = ['`channel` = ?', $this->channel];
+
         return $params;
     }
 
@@ -149,11 +136,12 @@ abstract class FindAbstract
                 return null;
             }
         }
+
         return $message;
     }
 
     protected function getDefault()
     {
-        return $this->default instanceof Closure ? ($this->default)() : $this->default;
+        return $this->default instanceof \Closure ? ($this->default)() : $this->default;
     }
 }

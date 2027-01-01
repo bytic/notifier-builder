@@ -58,7 +58,7 @@ abstract class DatabaseTestCase extends AbstractTest
         ModelLocator::set('orders', ModelLocator::get(Orders::class));
 
         foreach (self::TABLES as $table) {
-            self::pdo()->exec('DELETE FROM `' . $table . '`');
+            self::pdo()->exec('DELETE FROM `'.$table.'`');
         }
         self::pdo()->exec("INSERT INTO `customers` VALUES (1, 'Ana <b>Pop</b>', 'ana@example.com', '+40700000000')");
         self::pdo()->exec("INSERT INTO `orders` VALUES (7, 1, 'A-7')");
@@ -98,8 +98,8 @@ abstract class DatabaseTestCase extends AbstractTest
     protected static function pdo(): \PDO
     {
         return self::$pdo ??= new \PDO(
-            'mysql:host=' . self::env('DB_HOST', '127.0.0.1') . ';port=' . self::env('DB_PORT', '3306')
-            . ';dbname=' . self::env('DB_DATABASE'),
+            'mysql:host='.self::env('DB_HOST', '127.0.0.1').';port='.self::env('DB_PORT', '3306')
+            .';dbname='.self::env('DB_DATABASE'),
             self::env('DB_USERNAME'),
             self::env('DB_PASSWORD'),
             [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]
@@ -124,7 +124,7 @@ abstract class DatabaseTestCase extends AbstractTest
                 'prefix' => '',
                 'charset' => 'utf8mb4',
             ]]],
-            'notifier-builder' => require \dirname(__DIR__, 3) . '/config/notifier-builder.php',
+            'notifier-builder' => require \dirname(__DIR__, 3).'/config/notifier-builder.php',
         ]));
         $manager = new DatabaseManager();
         $container->set('db', $manager);
@@ -139,14 +139,14 @@ abstract class DatabaseTestCase extends AbstractTest
     private static function migrate(): void
     {
         self::pdo()->exec('SET FOREIGN_KEY_CHECKS = 0');
-        self::pdo()->exec('DROP TABLE IF EXISTS `' . implode('`, `', [...self::TABLES, 'migrations-test']) . '`');
+        self::pdo()->exec('DROP TABLE IF EXISTS `'.implode('`, `', [...self::TABLES, 'migrations-test']).'`');
         self::pdo()->exec('SET FOREIGN_KEY_CHECKS = 1');
         self::pdo()->exec('CREATE TABLE `customers` (id INT PRIMARY KEY, name VARCHAR(50), email VARCHAR(50), phone_number VARCHAR(20))');
         self::pdo()->exec('CREATE TABLE `orders` (id INT PRIMARY KEY, id_customer INT, number VARCHAR(20))');
         self::pdo()->exec('CREATE TABLE `emails` (id INT AUTO_INCREMENT PRIMARY KEY, id_item INT NULL, type VARCHAR(50), `from` VARCHAR(50), from_name VARCHAR(50), `to` VARCHAR(50), subject VARCHAR(255), body MEDIUMTEXT, vars TEXT, is_html VARCHAR(3), sent VARCHAR(3), compressed VARCHAR(3), created DATETIME)');
 
         $config = new \Phinx\Config\Config([
-            'paths' => ['migrations' => \dirname(__DIR__, 3) . '/migrations'],
+            'paths' => ['migrations' => \dirname(__DIR__, 3).'/migrations'],
             'environments' => [
                 'default_migration_table' => 'migrations-test',
                 'default_environment' => 'test',

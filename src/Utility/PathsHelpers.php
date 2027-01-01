@@ -9,14 +9,9 @@ namespace ByTIC\NotifierBuilder\Utility;
  */
 class PathsHelpers
 {
-
-    /**
-     * @param $path
-     * @return string
-     */
     public static function config($path = null): string
     {
-        return static::basePath() . '/config' . $path;
+        return static::basePath().'/config'.$path;
     }
 
     public static function basePath(): string
@@ -24,44 +19,28 @@ class PathsHelpers
         return dirname(__DIR__, 2);
     }
 
-    /**
-     * @param $path
-     * @return string
-     */
     public static function migrations($path = null): string
     {
-        return static::basePath() . '/migrations' . $path;
+        return static::basePath().'/migrations'.$path;
     }
 
-    /**
-     * @param $path
-     * @return string
-     */
     public static function assets($path = null): string
     {
-        return static::resources() . '/assets' . $path;
+        return static::resources().'/assets'.$path;
     }
 
-    /**
-     * @param $path
-     * @return string
-     */
     public static function resources($path = null): string
     {
-        return static::basePath() . '/resources' . $path;
+        return static::basePath().'/resources'.$path;
     }
 
-    /**
-     * @param $path
-     * @return string
-     */
     public static function lang($path = null): string
     {
-        return static::resources() . '/lang' . $path;
+        return static::resources().'/lang'.$path;
     }
 
     public static function bundle($path = null): string
     {
-        return static::basePath() . '/src/Bundle' . $path;
+        return static::basePath().'/src/Bundle'.$path;
     }
 }

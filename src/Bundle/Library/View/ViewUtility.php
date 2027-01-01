@@ -2,9 +2,6 @@
 
 namespace ByTIC\NotifierBuilder\Bundle\Library\View;
 
-/**
- *
- */
 class ViewUtility
 {
     public const NAME = 'PayticPayments';
@@ -16,7 +13,7 @@ class ViewUtility
 
     public static function registerViewPaths($view, $module = null): void
     {
-        $path = realpath(__DIR__ . '/../../../../resources/views/' . $module);
+        $path = realpath(__DIR__.'/../../../../resources/views/'.$module);
         $view->addPath($path);
         $view->addPath($path, self::NAME);
     }

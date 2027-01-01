@@ -20,7 +20,7 @@ use Nip\Records\RecordManager as Records;
 /**
  * Class RecipientTrait.
  *
- * @property int $id_topic
+ * @property int    $id_topic
  * @property string $recipient
  * @property string $type
  * @property string $active
@@ -33,11 +33,11 @@ trait RecipientTrait
 {
     use RecordTrait;
 
-    protected $recipientManager = null;
+    protected $recipientManager;
 
     public function getRecipient(): string
     {
-        return (string)$this->getPropertyRaw('recipient');
+        return (string) $this->getPropertyRaw('recipient');
     }
 
     public function isActive(): bool
@@ -47,13 +47,12 @@ trait RecipientTrait
 
     public function getChannelsArray(): array
     {
-        $channels = (string)$this->getPropertyRaw('channels');
+        $channels = (string) $this->getPropertyRaw('channels');
+
         return array_filter(array_map('trim', explode(',', $channels)));
     }
 
     /**
-     * @param $event
-     *
      * @return Notifiable[]
      *
      * @throws NotificationRecipientModelNotFoundException
@@ -67,7 +66,9 @@ trait RecipientTrait
 
     /**
      * @param Event $event
+     *
      * @return RecipientTrait|null
+     *
      * @throws NotificationModelNotFoundException
      */
     public function getRecipientModelFromEvent($event)
@@ -87,6 +88,7 @@ trait RecipientTrait
     public function getNotificationMessage($channel = 'email')
     {
         $action = FindOrCreateTemplateForRecipient::forRecipient($this, $channel);
+
         return $action->fetch();
     }
 

@@ -7,9 +7,8 @@ namespace ByTIC\NotifierBuilder\Tests\Fixtures\Notifications\Fundraising_Pages\P
 use ByTIC\NotifierBuilder\Templates\Builder\EmailBuilder as AbstractBuilder;
 
 /**
- * Class EmailBuilder
+ * Class EmailBuilder.
  */
 class EmailBuilder extends AbstractBuilder
 {
-
 }

@@ -10,6 +10,6 @@ class CustomersNotification extends Notification
 {
     public function generateMailBuilderClass()
     {
-        throw new \Error("Broken");
+        throw new \Error('Broken');
     }
 }

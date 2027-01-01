@@ -6,14 +6,11 @@ namespace ByTIC\NotifierBuilder\Templates\Actions\Find;
 
 use ByTIC\NotifierBuilder\Recipients\Models\Recipient;
 
-/**
- *
- */
 class FindOrCreateTemplateForRecipient extends FindOrCreateTemplates
 {
     /**
      * @param Recipient $recipient
-     * @param $channel
+     *
      * @return self
      */
     public static function forRecipient($recipient, $channel = null)
@@ -23,7 +20,7 @@ class FindOrCreateTemplateForRecipient extends FindOrCreateTemplates
             $recipient->getRecipient(),
             $channel
         );
+
         return $action;
     }
-
 }

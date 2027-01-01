@@ -21,20 +21,17 @@ abstract class EmailBuilder extends GenericBuilder
     use Traits\HasEmailTemplate;
 
     /**
-     * Model of notifiable trait
+     * Model of notifiable trait.
      *
      * @var Record|Notifiable
      */
-    protected $notifiable = null;
+    protected $notifiable;
 
     /**
      * @var array|null
      */
-    protected $mergeFields = null;
+    protected $mergeFields;
 
-    /**
-     * @inheritdoc
-     */
     public function compile()
     {
         parent::compile();
@@ -56,7 +53,7 @@ abstract class EmailBuilder extends GenericBuilder
      */
     public function getMergeFields()
     {
-        if ($this->mergeFields === null) {
+        if (null === $this->mergeFields) {
             $this->mergeFields = $this->generateMergeFields();
         }
 
@@ -64,7 +61,7 @@ abstract class EmailBuilder extends GenericBuilder
     }
 
     /**
-     * Generates the MergeFields array
+     * Generates the MergeFields array.
      *
      * @return array
      */
@@ -88,7 +85,6 @@ abstract class EmailBuilder extends GenericBuilder
 
     /**
      * @param EmailTrait $email
-     * @return mixed
      */
     protected function hydrateEmail($email)
     {
@@ -96,11 +92,12 @@ abstract class EmailBuilder extends GenericBuilder
         if (is_object($notifiable) && method_exists($notifiable, 'routeNotificationFor')) {
             $email->to = $this->getNotifiable()->routeNotificationFor('mail');
         }
+
         return parent::hydrateEmail($email);
     }
 
     /**
-     * Set the Notifiable instance
+     * Set the Notifiable instance.
      *
      * @return Record|Notifiable
      */
@@ -110,7 +107,7 @@ abstract class EmailBuilder extends GenericBuilder
     }
 
     /**
-     * Set the Notifiable instance
+     * Set the Notifiable instance.
      *
      * @param Record $notifiable Notifiable record
      *
@@ -121,12 +118,8 @@ abstract class EmailBuilder extends GenericBuilder
         $this->notifiable = $notifiable;
     }
 
-    /**
-     * @inheritdoc
-     */
     protected function getEmailsManager()
     {
         return ModelLocator::get('emails');
     }
-
 }

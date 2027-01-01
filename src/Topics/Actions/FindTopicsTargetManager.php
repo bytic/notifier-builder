@@ -8,12 +8,8 @@ use Bytic\Actions\Action;
 use Bytic\Actions\Behaviours\HasSubject\HasSubject;
 use ByTIC\Memoize\Traits\Memoizable;
 use ByTIC\NotifierBuilder\Topics\Dto\TopicTarget;
-use InvalidArgumentException;
 use Nip\Records\Locator\ModelLocator;
 
-/**
- *
- */
 class FindTopicsTargetManager extends Action
 {
     use HasSubject;
@@ -27,9 +23,6 @@ class FindTopicsTargetManager extends Action
         );
     }
 
-    /**
-     * @return string
-     */
     public function getTargetName(): string
     {
         $subject = $this->getSubject();
@@ -39,7 +32,7 @@ class FindTopicsTargetManager extends Action
         if (is_object($subject)) {
             return $subject->getTarget();
         }
-        throw new InvalidArgumentException('Subject must be string or object with getTarget method');
+        throw new \InvalidArgumentException('Subject must be string or object with getTarget method');
     }
 
     public function findTargetManager()
@@ -55,6 +48,7 @@ class FindTopicsTargetManager extends Action
         if (ModelLocator::has($target)) {
             return ModelLocator::get($target);
         }
+
         return null;
     }
 }

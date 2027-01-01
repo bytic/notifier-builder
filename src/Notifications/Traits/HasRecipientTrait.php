@@ -14,7 +14,7 @@ trait HasRecipientTrait
     /**
      * @var Recipient
      */
-    protected $recipient = null;
+    protected $recipient;
 
     /**
      * @return Recipient
@@ -41,9 +41,6 @@ trait HasRecipientTrait
             && in_array(RecipientTrait::class, Oop::uses($this->recipient));
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function getRecipientName()
     {
         return $this->getRecipient()->getRecipient();

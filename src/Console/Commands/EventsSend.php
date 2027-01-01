@@ -38,9 +38,6 @@ class EventsSend extends Command
             ->addOption('limit', 'l', InputOption::VALUE_REQUIRED, 'How many events to send', (string) self::LIMIT);
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->limit = max(1, (int) $input->getOption('limit'));
@@ -90,6 +87,7 @@ class EventsSend extends Command
         $params['where'][] = ['`status` = \'pending\' '];
         $params['where'][] = ['`id_topic` IN ?', $topicIds];
         $params['limit'] = $this->limit;
+
         return NotifierBuilderModels::events()->findByParams($params);
     }
 
@@ -98,15 +96,15 @@ class EventsSend extends Command
      */
     protected function sendEvent($event)
     {
-        $output = 'send event [' . $event->id . ']';
+        $output = 'send event ['.$event->id.']';
         try {
             $event->send();
-            $output .= '[' . $event->getStatus()->getName() . ']';
+            $output .= '['.$event->getStatus()->getName().']';
             $this->info($output);
 
             return 1;
         } catch (\Throwable $exception) {
-            $output .= ' [ERROR SENDING: ' . $exception->getMessage() . ']';
+            $output .= ' [ERROR SENDING: '.$exception->getMessage().']';
             $this->error($output);
         }
 

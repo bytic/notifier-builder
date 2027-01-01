@@ -28,13 +28,13 @@ class RecipientsTraitTest extends AbstractTest
 
         return [
             [
-                $base . 'OrgSupporters\Notifications\Fundraising_Pages\PendingNotification',
+                $base.'OrgSupporters\Notifications\Fundraising_Pages\PendingNotification',
                 'org_supporters',
                 'fundraising-page',
                 'pending',
             ],
             [
-                $base . 'OrgSupporters\Notifications\FundraisingPages\PendingNotification',
+                $base.'OrgSupporters\Notifications\FundraisingPages\PendingNotification',
                 'org_supporters',
                 'fundraising_page',
                 'pending',

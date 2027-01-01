@@ -13,7 +13,7 @@ trait HasEventTrait
     /**
      * @var Event
      */
-    protected $event = null;
+    protected $event;
 
     /**
      * @return Event
@@ -44,17 +44,17 @@ trait HasEventTrait
      * //     * @return EmailBuilder
      * //     * @throws NotificationModelNotFoundException
      * //     */
-//    public function generateEmailMessage()
-//    {
-//        $class = $this->generateEmailMessageClass();
-//        /** @var EmailBuilder $message */
-//        $message = new $class();
-//        $this->populateEmailMessage($message);
-//        return $message;
-//    }
-//
-//    /**
-//     * @return string
-//     */
-//    abstract public function getRecipientName();
+    //    public function generateEmailMessage()
+    //    {
+    //        $class = $this->generateEmailMessageClass();
+    //        /** @var EmailBuilder $message */
+    //        $message = new $class();
+    //        $this->populateEmailMessage($message);
+    //        return $message;
+    //    }
+    //
+    //    /**
+    //     * @return string
+    //     */
+    //    abstract public function getRecipientName();
 }

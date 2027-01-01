@@ -14,9 +14,6 @@ use Nip\Records\AbstractModels\Record;
  */
 trait HasNotificationMessageTrait
 {
-    /**
-     * @var Record|Template|null
-     */
     protected Record|Template|null $notificationTemplate = null;
 
     /**
@@ -56,6 +53,7 @@ trait HasNotificationMessageTrait
     public function setNotificationTemplate($template): static
     {
         $this->notificationTemplate = $template;
+
         return $this;
     }
 }

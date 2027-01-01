@@ -11,7 +11,7 @@ use Nip\Records\AbstractModels\Record;
 /**
  * Class TemplateTrait.
  *
- * @property int $id_topic
+ * @property int    $id_topic
  * @property string $recipient
  * @property string $channel
  * @property string $subject
@@ -48,26 +48,26 @@ trait TemplateTrait
         return $this->channel;
     }
 
-    public function setParentId(null|string|int $parent_id): void
+    public function setParentId(string|int|null $parent_id): void
     {
-        $parent_id = (int)$parent_id;
-        $parent_id = $parent_id === '' || $parent_id === 0 ? null : $parent_id;
+        $parent_id = (int) $parent_id;
+        $parent_id = '' === $parent_id || 0 === $parent_id ? null : $parent_id;
         $this->parent_id = $parent_id;
     }
 
-    public function getParentId(): null|int|string
+    public function getParentId(): int|string|null
     {
         return $this->getPropertyRaw('parent_id');
     }
 
-    public function getParentType(): null|string
+    public function getParentType(): ?string
     {
         return $this->getPropertyRaw('parent_type');
     }
 
     public function hasParentRecord(): bool
     {
-        return $this->parent_id != null || $this->parent_type != null;
+        return null != $this->parent_id || null != $this->parent_type;
     }
 
     /**

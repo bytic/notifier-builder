@@ -1,11 +1,11 @@
 <?php
+
 declare(strict_types=1);
 
 namespace ByTIC\NotifierBuilder\Utility;
 
 use ByTIC\NotifierBuilder\Channels\Dto\ChannelsEnum;
 use ByTIC\NotifierBuilder\NotifierBuilderProvider;
-use Exception;
 
 /**
  * Class PackageConfig.
@@ -20,11 +20,11 @@ class PackageConfig extends \ByTIC\PackageBase\Utility\PackageConfig
     }
 
     /**
-     * @throws Exception
+     * @throws \Exception
      */
     public static function databaseConnection(): ?string
     {
-        return (string)static::instance()->get('database.connection');
+        return (string) static::instance()->get('database.connection');
     }
 
     public static function shouldRunMigrations(): bool
@@ -58,9 +58,6 @@ class PackageConfig extends \ByTIC\PackageBase\Utility\PackageConfig
         return static::toArray(static::instance()->get('topics', []));
     }
 
-    /**
-     * @param mixed $value
-     */
     private static function toArray($value): array
     {
         return is_object($value) && method_exists($value, 'toArray') ? $value->toArray() : (array) $value;

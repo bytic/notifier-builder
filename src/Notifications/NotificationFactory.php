@@ -25,7 +25,7 @@ class NotificationFactory extends \ByTIC\Notifier\Notifications\NotificationFact
 
     /**
      * @param RecipientTrait $recipient
-     * @param array $params
+     * @param array          $params
      *
      * @return \ByTIC\Notifications\Notification|Notification
      */

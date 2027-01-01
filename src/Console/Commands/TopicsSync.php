@@ -27,7 +27,7 @@ class TopicsSync extends Command
     {
         $created = SyncTopics::from()->handle();
         foreach ($created as $name) {
-            $output->writeln('Created ' . $name);
+            $output->writeln('Created '.$name);
         }
         $output->writeln([] === $created ? 'Nothing to create' : \sprintf('Created [%d] records', \count($created)));
 

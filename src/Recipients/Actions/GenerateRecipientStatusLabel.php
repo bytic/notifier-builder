@@ -7,9 +7,6 @@ namespace ByTIC\NotifierBuilder\Recipients\Actions;
 use Bytic\Actions\Action;
 use Bytic\Actions\Behaviours\HasSubject\HasSubject;
 
-/**
- *
- */
 class GenerateRecipientStatusLabel extends Action
 {
     use HasSubject;
@@ -18,9 +15,9 @@ class GenerateRecipientStatusLabel extends Action
     {
         if ($this->getSubject()->isActive()) {
             return $this->generateActiveHtml();
-        } else {
-            return $this->generateInactiveHtml();
         }
+
+        return $this->generateInactiveHtml();
     }
 
     protected function generateActiveHtml(): string
@@ -30,7 +27,7 @@ class GenerateRecipientStatusLabel extends Action
 
     protected function generateBaseHtml($label, $class): string
     {
-        return '<span class="badge text-bg-' . $class . '">' . $label . '</span>';
+        return '<span class="badge text-bg-'.$class.'">'.$label.'</span>';
     }
 
     protected function generateInactiveHtml(): string

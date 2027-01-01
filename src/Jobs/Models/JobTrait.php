@@ -30,5 +30,4 @@ trait JobTrait
      * @var string
      */
     protected static $updateTimestamps = ['modified'];
-
 }

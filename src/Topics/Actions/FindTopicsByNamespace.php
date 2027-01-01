@@ -9,9 +9,6 @@ use Bytic\Actions\Behaviours\HasSubject\HasSubject;
 use ByTIC\NotifierBuilder\Topics\Dto\TopicTarget;
 use Nip\Database\Query\Select;
 
-/**
- *
- */
 class FindTopicsByNamespace extends AbstractAction
 {
     use HasSubject;
@@ -34,9 +31,9 @@ class FindTopicsByNamespace extends AbstractAction
         $params = [];
         $namespace = $this->getSubject();
         if (!empty($namespace)) {
-            $params['where'][] = ['target LIKE ?', '' . $namespace . TopicTarget::NAMESPACE_SEPARATOR . '%'];
+            $params['where'][] = ['target LIKE ?', ''.$namespace.TopicTarget::NAMESPACE_SEPARATOR.'%'];
         }
+
         return $params;
     }
-
 }

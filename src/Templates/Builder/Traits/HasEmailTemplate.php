@@ -7,15 +7,12 @@ namespace ByTIC\NotifierBuilder\Templates\Builder\Traits;
 use Bytic\MailTemplates\Resources\Templates\Ink\InkTemplate;
 use Bytic\MailTemplates\Templates\AbstractTemplate;
 
-/**
- *
- */
 trait HasEmailTemplate
 {
     protected ?AbstractTemplate $emailTemplate = null;
 
     /**
-     * @return null|string
+     * @return string|null
      */
     public function generateEmailBody()
     {
@@ -24,14 +21,12 @@ trait HasEmailTemplate
             ->render();
     }
 
-    /**
-     * @return AbstractTemplate
-     */
     public function getEmailTemplate(): AbstractTemplate
     {
-        if ($this->emailTemplate === null) {
+        if (null === $this->emailTemplate) {
             $this->emailTemplate = $this->generateEmailTemplate();
         }
+
         return $this->emailTemplate;
     }
 

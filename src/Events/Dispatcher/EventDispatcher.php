@@ -21,7 +21,7 @@ class EventDispatcher
      */
     protected $event;
 
-    protected $recipients = null;
+    protected $recipients;
 
     /**
      * EventDispatcher constructor.
@@ -34,8 +34,6 @@ class EventDispatcher
     }
 
     /**
-     * @param $event
-     *
      * @return EventDispatcher
      */
     public static function create($event)
@@ -69,7 +67,7 @@ class EventDispatcher
      */
     public function dispatchForRecipient($recipient)
     {
-        if ($recipient->isActive() !== true) {
+        if (true !== $recipient->isActive()) {
             return;
         }
         SendByTopicRecipient::fromEvent($this->getEvent())
@@ -102,9 +100,6 @@ class EventDispatcher
         $this->setRecipients($this->getEvent()->getRecipients());
     }
 
-    /**
-     * @param mixed $recipients
-     */
     public function setRecipients($recipients)
     {
         $this->recipients = $recipients;

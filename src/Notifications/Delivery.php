@@ -66,7 +66,7 @@ final class Delivery
 
     private static function log(\Throwable $error): void
     {
-        $message = 'A notification was sent to some of its recipients only: ' . $error->getMessage();
+        $message = 'A notification was sent to some of its recipients only: '.$error->getMessage();
         $container = Container::getInstance();
         $logger = $container?->has('log') ? $container->get('log') : null;
         if ($logger instanceof LoggerInterface) {

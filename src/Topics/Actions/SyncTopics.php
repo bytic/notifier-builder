@@ -56,11 +56,11 @@ final class SyncTopics
     private function syncTopic(string $repository, string $trigger, array $recipients): void
     {
         $target = (new TopicTarget())->setNamespace(PackageConfig::namespace())->setRepository($repository);
-        $name = $target . ' ' . $trigger;
+        $name = $target.' '.$trigger;
         $topic = FindTopicByTargetTrigger::for($target, $trigger)->fetch();
         if (null === $topic) {
             $topic = FindTopicByTargetTrigger::for($target, $trigger)->orCreate()->fetch();
-            $this->created[] = 'topic ' . $name;
+            $this->created[] = 'topic '.$name;
         }
 
         foreach ($recipients as $recipient => $options) {
@@ -94,7 +94,7 @@ final class SyncTopics
                 'channels' => implode(',', $channels),
                 'active' => ($options['active'] ?? true) ? 'yes' : 'no',
             ])->saveRecord();
-            $this->created[] = 'recipient ' . $name . ' of ' . $topicName;
+            $this->created[] = 'recipient '.$name.' of '.$topicName;
         }
 
         foreach ($channels as $channel) {
@@ -109,7 +109,7 @@ final class SyncTopics
                     'subject' => (string) ($text['subject'] ?? ''),
                     'content' => (string) ($text['content'] ?? ''),
                 ])->fetch();
-                $this->created[] = $channel . ' template for ' . $name . ' of ' . $topicName;
+                $this->created[] = $channel.' template for '.$name.' of '.$topicName;
             }
         }
     }

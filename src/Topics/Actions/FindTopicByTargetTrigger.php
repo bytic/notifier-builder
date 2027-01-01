@@ -6,9 +6,6 @@ namespace ByTIC\NotifierBuilder\Topics\Actions;
 
 use Bytic\Actions\Behaviours\Entities\FindRecord;
 
-/**
- *
- */
 class FindTopicByTargetTrigger extends AbstractAction
 {
     use FindRecord;
@@ -16,11 +13,6 @@ class FindTopicByTargetTrigger extends AbstractAction
     protected string $target;
     protected string $trigger;
 
-    /**
-     * @param $target
-     * @param $trigger
-     * @return self
-     */
     public static function for($target, $trigger): self
     {
         $self = new self();
@@ -31,40 +23,34 @@ class FindTopicByTargetTrigger extends AbstractAction
     }
 
     /**
-     * @param $target
      * @return $this
      */
     protected function setTarget($target): static
     {
         $target = $this->normalizeTarget($target);
         $this->target = $target;
+
         return $this;
     }
 
-    /**
-     * @param $target
-     * @return string
-     */
     protected function normalizeTarget($target): string
     {
         $target = CreateTopicTarget::from($target)->get();
-        return (string)$target;
+
+        return (string) $target;
     }
 
     protected function setTrigger($trigger): static
     {
         $trigger = $this->normalizeTrigger($trigger);
         $this->trigger = $trigger;
+
         return $this;
     }
 
-    /**
-     * @param $trigger
-     * @return string
-     */
     protected function normalizeTrigger($trigger): string
     {
-        return (string)$trigger;
+        return (string) $trigger;
     }
 
     /**
@@ -78,13 +64,10 @@ class FindTopicByTargetTrigger extends AbstractAction
                 ['`trigger` = ?', $this->trigger],
             ],
         ];
+
         return $params;
     }
 
-    /**
-     * @param $data
-     * @return array
-     */
     protected function orCreateData($data): array
     {
         $data = [
@@ -94,5 +77,4 @@ class FindTopicByTargetTrigger extends AbstractAction
 
         return $data;
     }
-
 }
