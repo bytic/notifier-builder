@@ -8,6 +8,7 @@ return [
 
     'notifications-recipients.labels.type' => 'Tip',
 
+    'notifications-recipients.labels.notification' => 'Clasa notificării',
     'notifications-recipients.labels.activate' => 'Activează',
     'notifications-recipients.labels.deactivate' => 'Dezactivează',
 

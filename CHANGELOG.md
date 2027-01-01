@@ -10,6 +10,8 @@
 - A record can be its own recipient: `user` in the topics of `users`.
 - A recipient that has an `email` no longer needs the trait `Notifiable`.
 - The method `notificationMergeFields()` works without the interface, so that a trait can bring it.
+- The key `notification` of a recipient links a topic to any notification class, also one of a package. The
+  administration shows the class of each recipient.
 - The administration page of a recipient has a button that turns the notification on or off for it.
 - The layout of the e-mails comes from the key `template` of `config/mail-templates.php`, with `bytic/mail-templates` 2.1.
 

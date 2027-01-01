@@ -269,6 +269,22 @@ class TemplateNotificationTest extends DatabaseTestCase
         self::assertSame([], self::rows('SELECT id FROM `notifications-events`'));
     }
 
+    public function testClassOfTheConfiguration(): void
+    {
+        self::configure(['topics' => ['orders' => [
+            'linked' => ['customer' => ['notification' => LinkedNotification::class]],
+            'shipped' => ['customer' => ['notification' => LinkedNotification::class]],
+            'wrong' => ['customer' => ['notification' => \stdClass::class]],
+        ]]]);
+
+        self::assertInstanceOf(LinkedNotification::class, NotificationFactory::create('shop::orders', 'linked', 'customer'));
+        // The class with the expected name wins
+        self::assertInstanceOf(CustomersNotification::class, NotificationFactory::create('orders', 'shipped', 'customer'));
+        self::assertSame(TemplateNotification::class, NotificationFactory::classFor('orders', 'linked', 'seller'));
+        $this->expectException(\InvalidArgumentException::class);
+        NotificationFactory::create('orders', 'wrong', 'customer');
+    }
+
     public function testDeliverFails(): void
     {
         self::configure(['topics' => ['orders' => ['unpaid' => [
@@ -301,4 +317,8 @@ class TemplateNotificationTest extends DatabaseTestCase
     {
         (new CommandTester(new TopicsSync()))->execute([]);
     }
+}
+
+class LinkedNotification extends TemplateNotification
+{
 }

@@ -99,6 +99,7 @@ The values are plain text. They are escaped in the HTML of an e-mail.
 | `templates` | A text for each channel: `['sms' => ['content' => '...']]` |
 | `active` | `false` to create it turned off |
 | `type` | `single` or `collection` |
+| `notification` | the class that sends it, see below |
 
 ### Channels
 
@@ -151,6 +152,14 @@ class CustomersNotification extends Notification
     }
 }
 ```
+
+Or name any class in the configuration, under `notification`. A package links its topics to its classes in the same way:
+
+```php
+'orders' => ['paid' => ['customer' => ['notification' => OrderPaidNotification::class]]],
+```
+
+A class with the name above wins over this key. The page of a recipient in the administration shows the class it uses.
 
 Extend `TemplateNotification` instead to keep the channels, the templates and the values.
 

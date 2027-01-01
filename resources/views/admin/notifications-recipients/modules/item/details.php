@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+use ByTIC\NotifierBuilder\Notifications\NotificationFactory;
 use ByTIC\NotifierBuilder\Recipients\Actions\GenerateRecipientStatusLabel;
 use ByTIC\NotifierBuilder\Recipients\Models\Recipient;
 use ByTIC\NotifierBuilder\Utility\NotifierBuilderModels;
@@ -35,6 +36,14 @@ $topic = $item->getTopic();
         </td>
         <td class="value">
             <?= $item->getType()->getLabelHTML(); ?>
+        </td>
+    </tr>
+    <tr>
+        <td class="name">
+            <?= NotifierBuilderModels::recipients()->getLabel('notification') ?>:
+        </td>
+        <td class="value">
+            <code><?= htmlspecialchars(NotificationFactory::classFor($topic->getTarget(), $topic->getTrigger(), $item->getRecipient())); ?></code>
         </td>
     </tr>
     <tr>
