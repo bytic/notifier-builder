@@ -8,6 +8,10 @@ return [
 
     'notifications-recipients.labels.type' => 'Type',
 
+    'notifications-recipients.labels.notification' => 'Notification class',
+    'notifications-recipients.labels.activate' => 'Turn on',
+    'notifications-recipients.labels.deactivate' => 'Turn off',
+
     'notifications-recipients.types.single' => 'Single',
     'notifications-recipients.types.single.short' => 'SNG',
     'notifications-recipients.types.collection' => 'Collection',

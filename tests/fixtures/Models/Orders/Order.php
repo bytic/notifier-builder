@@ -29,6 +29,22 @@ class Order extends Record implements ProvidesMergeFields
         return [$this->getCustomer(), $this->getCustomer()];
     }
 
+    public function getOffice(): Record
+    {
+        $office = new Record();
+        $office->writeData(['email' => 'office@example.com']);
+
+        return $office;
+    }
+
+    /**
+     * @return Record[]
+     */
+    public function getBranch(): array
+    {
+        return [$this->getOffice()];
+    }
+
     public function getMissing(): ?Customer
     {
         return null;

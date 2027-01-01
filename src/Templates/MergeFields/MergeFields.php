@@ -23,7 +23,7 @@ final class MergeFields
 
     public static function forRecord(?Record $record): self
     {
-        return new self($record instanceof ProvidesMergeFields ? $record::notificationMergeFields() : [], $record);
+        return new self(null !== $record ? self::fieldsOf($record::class) : [], $record);
     }
 
     /**
@@ -31,11 +31,19 @@ final class MergeFields
      */
     public static function forClass(?string $class): self
     {
-        return new self(
-            null !== $class && is_subclass_of($class, ProvidesMergeFields::class)
-                ? $class::notificationMergeFields()
-                : []
-        );
+        return new self(null !== $class ? self::fieldsOf($class) : []);
+    }
+
+    /**
+     * The method is enough, because a trait of a package can bring it but cannot add the interface.
+     *
+     * @return array<string, callable>
+     */
+    private static function fieldsOf(string $class): array
+    {
+        return is_subclass_of($class, ProvidesMergeFields::class) || method_exists($class, 'notificationMergeFields')
+            ? $class::notificationMergeFields()
+            : [];
     }
 
     /**

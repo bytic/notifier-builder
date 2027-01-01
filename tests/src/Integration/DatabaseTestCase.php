@@ -6,6 +6,7 @@ namespace ByTIC\NotifierBuilder\Tests\Integration;
 
 use ByTIC\NotifierBuilder\Tests\AbstractTest;
 use ByTIC\NotifierBuilder\Tests\Fixtures\Library\Application;
+use ByTIC\NotifierBuilder\Tests\Fixtures\Models\Customers\Customers;
 use ByTIC\NotifierBuilder\Tests\Fixtures\Models\Orders\Order;
 use ByTIC\NotifierBuilder\Tests\Fixtures\Models\Orders\Orders;
 use ByTIC\NotifierBuilder\Utility\PackageConfig;
@@ -56,6 +57,7 @@ abstract class DatabaseTestCase extends AbstractTest
         Container::setInstance(self::$container);
         ModelLocator::set('emails', ModelLocator::get(Emails::class));
         ModelLocator::set('orders', ModelLocator::get(Orders::class));
+        ModelLocator::set('customers', ModelLocator::get(Customers::class));
 
         foreach (self::TABLES as $table) {
             self::pdo()->exec('DELETE FROM `'.$table.'`');

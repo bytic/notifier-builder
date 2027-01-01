@@ -10,10 +10,13 @@ use ByTIC\NotifierBuilder\Notifications\Actions\SendByTopicRecipient;
 use ByTIC\NotifierBuilder\Notifications\NotificationFactory;
 use ByTIC\NotifierBuilder\Notifications\TemplateNotification;
 use ByTIC\NotifierBuilder\NotifierBuilder;
+use ByTIC\NotifierBuilder\Recipients\Actions\GenerateNotifiables;
 use ByTIC\NotifierBuilder\Recipients\Models\Recipient;
 use ByTIC\NotifierBuilder\Tests\Fixtures\Notifications\Orders\Shipped\CustomersNotification;
+use ByTIC\NotifierBuilder\Topics\PackageTopics;
 use ByTIC\NotifierBuilder\Utility\NotifierBuilderModels;
 use Nip\Collection;
+use Nip\Records\Locator\ModelLocator;
 use Psr\Log\AbstractLogger;
 use Psr\Log\NullLogger;
 use Symfony\Component\Console\Tester\CommandTester;
@@ -249,8 +252,73 @@ class TemplateNotificationTest extends DatabaseTestCase
         self::assertGreaterThan(0, $template->id);
     }
 
+    public function testDeliverToTheRecordItself(): void
+    {
+        PackageTopics::add('hello', static fn () => ['customers' => ['welcomed' => [
+            'customer' => ['subject' => 'Welcome', 'content' => '<p>Hi</p>'],
+        ]]]);
+        try {
+            $customer = ModelLocator::get('customers')->findOne(1);
+            self::assertSame(1, NotifierBuilder::deliver($customer, 'welcomed'));
+            self::assertSame(0, NotifierBuilder::deliver($customer, 'unknown'));
+        } finally {
+            PackageTopics::forget();
+        }
+
+        self::assertSame([['to' => 'ana@example.com', 'subject' => 'Welcome']], self::rows('SELECT `to`, subject FROM emails'));
+        self::assertSame([], self::rows('SELECT id FROM `notifications-events`'));
+    }
+
+    public function testClassOfTheConfiguration(): void
+    {
+        self::configure(['topics' => ['orders' => [
+            'linked' => ['customer' => ['notification' => LinkedNotification::class]],
+            'shipped' => ['customer' => ['notification' => LinkedNotification::class]],
+            'wrong' => ['customer' => ['notification' => \stdClass::class]],
+        ]]]);
+
+        self::assertInstanceOf(LinkedNotification::class, NotificationFactory::create('shop::orders', 'linked', 'customer'));
+        // The class with the expected name wins
+        self::assertInstanceOf(CustomersNotification::class, NotificationFactory::create('orders', 'shipped', 'customer'));
+        self::assertSame(TemplateNotification::class, NotificationFactory::classFor('orders', 'linked', 'seller'));
+        $this->expectException(\InvalidArgumentException::class);
+        NotificationFactory::create('orders', 'wrong', 'customer');
+    }
+
+    public function testDeliverFails(): void
+    {
+        self::configure(['topics' => ['orders' => ['unpaid' => [
+            'customer' => ['channels' => ['sms'], 'content' => 'Sent'],
+        ]]]]);
+        $this->notifier->error = new \RuntimeException('No credit');
+
+        $this->expectExceptionMessage('No credit');
+        NotifierBuilder::deliver(self::order(), 'unpaid');
+    }
+
+    public function testListOfRecordsWithoutTheTrait(): void
+    {
+        self::configure(['topics' => ['orders' => ['opened' => ['branch' => ['subject' => 'Open', 'content' => 'x']]]]]);
+
+        self::assertSame(1, NotifierBuilder::deliver(self::order(), 'opened'));
+        self::assertSame([['to' => 'office@example.com']], self::rows('SELECT `to` FROM emails'));
+    }
+
+    public function testRecordWithoutTheTraitButWithAnAddress(): void
+    {
+        $recipient = new Recipient();
+        $recipient->writeData(['recipient' => 'office']);
+        $notifiables = GenerateNotifiables::forSubject($recipient, self::order())->handle();
+
+        self::assertSame('office@example.com', $notifiables[0]->routeNotificationFor('mail'));
+    }
+
     private function sync(): void
     {
         (new CommandTester(new TopicsSync()))->execute([]);
     }
+}
+
+class LinkedNotification extends TemplateNotification
+{
 }
