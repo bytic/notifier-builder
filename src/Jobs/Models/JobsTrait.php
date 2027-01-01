@@ -31,7 +31,7 @@ trait JobsTrait
      */
     public function getStatusItemsRootNamespace()
     {
-        return __NAMESPACE__ . '\Statuses\\';
+        return __NAMESPACE__ . '\SendStatus\\';
     }
 
     protected function initRelations()
@@ -47,7 +47,7 @@ trait JobsTrait
 
     protected function initRelationsTopic()
     {
-        $this->belongsTo('Topic', ['class' => get_class(NotifierBuilderModels::topics()), 'fk' => 'id_topic']);
+        $this->belongsTo('Topic', ['class' => get_class(NotifierBuilderModels::topics()), 'fk' => 'topic_id']);
     }
 
     /**

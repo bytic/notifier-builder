@@ -55,11 +55,11 @@ trait EventTrait
         } catch (NotificationRecipientModelNotFoundException $exception) {
             $this->updateStatus('skipped');
 
-            return;
+            return false;
         } catch (NotificationModelNotFoundException $exception) {
             $this->updateStatus('skipped');
 
-            return;
+            return false;
         }
         $this->updateStatus('sent');
 
@@ -133,7 +133,7 @@ trait EventTrait
 
             return;
         }
-        throw new NotificationModelNotFoundException('Error finding item [' . $this->id_item . ']');
+        throw new NotificationModelNotFoundException('Error finding item [' . $this->target_type . ' ' . $this->target_id . ']');
     }
 
     /**
@@ -155,6 +155,6 @@ trait EventTrait
             $manager = $this->getTopic()->getTargetManager();
         }
 
-        return $manager->findOne($this->target_id);
+        return $manager ? ($manager->findOne($this->target_id) ?: null) : null;
     }
 }

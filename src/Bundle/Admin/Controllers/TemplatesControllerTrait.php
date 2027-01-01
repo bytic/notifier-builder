@@ -18,17 +18,29 @@ use Nip\Records\AbstractModels\Record;
  */
 trait TemplatesControllerTrait
 {
+    use AbstractControllerTrait;
+
     public function view()
     {
-        parent::view();
+        if (method_exists(parent::class, 'view')) {
+            parent::view();
+        }
 
         $item = $this->getModelFromRequest();
+        if (!method_exists(parent::class, 'view')) {
+            $form = $this->getModelForm($item, 'view');
+            if ($form->execute()) {
+                $this->redirect($item->getURL());
+            }
+            $this->payload()->with(['form' => $form]);
+        }
         $recipient = $item->getNotificationRecipient();
 
         $notification = NotificationFactory::createFromRecipient($recipient);
         $notification->setNotificationMessage($item);
         $this->payload()->with(
             [
+                'modelManager' => $this->getModelManager(),
                 'item' => $item,
                 'nMergeFields' => $notification->generateMessageBuilder()->getMergeFields()
             ]

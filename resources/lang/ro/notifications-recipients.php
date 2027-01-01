@@ -6,6 +6,8 @@ return [
     'notifications-recipients.labels.title' => 'Destinatari notificari',
     'notifications-recipients.labels.title.singular' => 'Destinatar',
 
+    'notifications-recipients.labels.type' => 'Tip',
+
     'notifications-recipients.types.single' => 'Single',
     'notifications-recipients.types.single.short' => 'SNG',
     'notifications-recipients.types.collection' => 'Collection',

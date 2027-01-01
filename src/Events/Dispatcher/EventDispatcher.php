@@ -8,6 +8,7 @@ use ByTIC\NotifierBuilder\Events\Models\EventTrait;
 use ByTIC\NotifierBuilder\Exceptions\NotificationModelNotFoundException;
 use ByTIC\NotifierBuilder\Exceptions\NotificationRecipientModelNotFoundException;
 use ByTIC\NotifierBuilder\Notifications\Actions\SendByTopicRecipient;
+use ByTIC\NotifierBuilder\Notifications\Delivery;
 use ByTIC\NotifierBuilder\Recipients\Models\RecipientTrait;
 
 /**
@@ -51,9 +52,13 @@ class EventDispatcher
     public function dispatch()
     {
         $recipients = $this->getRecipients();
+        $delivery = new Delivery();
         foreach ($recipients as $recipient) {
-            $this->dispatchForRecipient($recipient);
+            if (true === $recipient->isActive()) {
+                $delivery->attempt(fn () => $this->dispatchForRecipient($recipient));
+            }
         }
+        $delivery->finish();
     }
 
     /**

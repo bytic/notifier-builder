@@ -5,11 +5,15 @@ declare(strict_types=1);
 namespace ByTIC\NotifierBuilder\Notifications\Actions;
 
 use ByTIC\Notifications\ChannelManager;
+use ByTIC\Notifications\Dispatcher\Dispatcher;
 use ByTIC\Notifications\Notification;
 use ByTIC\NotifierBuilder\Events\Models\Event;
 use ByTIC\NotifierBuilder\Events\Models\EventTrait;
 use ByTIC\NotifierBuilder\Exceptions\NotificationModelNotFoundException;
+use ByTIC\NotifierBuilder\Exceptions\NotificationRecipientModelNotFoundException;
+use ByTIC\NotifierBuilder\Notifications\Delivery;
 use ByTIC\NotifierBuilder\Notifications\NotificationFactory;
+use ByTIC\NotifierBuilder\Notifications\TemplateNotification;
 use ByTIC\NotifierBuilder\Recipients\Actions\GenerateNotifiables;
 use ByTIC\NotifierBuilder\Recipients\Models\Recipient;
 use ByTIC\NotifierBuilder\Topics\Actions\FindTopicByTargetTrigger;
@@ -93,11 +97,23 @@ class SendByTopicRecipient
     {
         $recipient = $this->getRecipient();
 
-        ChannelManager::instance()->send(
-            GenerateNotifiables::for($recipient, $this->event)
-                ->handle(),
-            $this->generateNotification()
-        );
+        if (null === $recipient) {
+            throw new NotificationRecipientModelNotFoundException('The topic has no recipient [' . $this->recipientName . ']');
+        }
+        $notifiables = GenerateNotifiables::forSubject($recipient, $this->subject, $this->event)->handle();
+        $notification = $this->generateNotification();
+
+        $dispatcher = new Dispatcher(ChannelManager::instance());
+        $delivery = new Delivery();
+        foreach ($notifiables as $notifiable) {
+            foreach ($notification->via($notifiable) ?: [] as $channel) {
+                $message = $notification instanceof TemplateNotification
+                    ? $notification->usingChannel($channel)
+                    : $notification;
+                $delivery->attempt(fn () => $dispatcher->sendNow([$notifiable], $message, [$channel]));
+            }
+        }
+        $delivery->finish();
     }
 
     /**
@@ -160,7 +176,7 @@ class SendByTopicRecipient
             $topic = $this->getTopic();
             $this->recipient = $topic->getRecipients()->filter(function (Recipient $recipient) {
                 return $recipient->getRecipient() == $this->recipientName;
-            })->current();
+            })->current() ?: null;
         }
         return $this->recipient;
     }

@@ -64,7 +64,7 @@ trait HasNotificationMessage
      */
     protected function initNotificationMessage($channel)
     {
-        $this->setNotificationMessage($this->generateNotificationMessage($channel));
+        $this->setNotificationMessage($this->generateNotificationMessage($channel), $channel);
     }
 
     /**

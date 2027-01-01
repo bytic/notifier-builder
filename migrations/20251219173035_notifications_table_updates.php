@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use ByTIC\NotifierBuilder\Utility\NotifierBuilderModels;
 use Phinx\Migration\AbstractMigration;
 
 final class NotificationsTableUpdates extends AbstractMigration
@@ -19,21 +20,23 @@ final class NotificationsTableUpdates extends AbstractMigration
      */
     public function change(): void
     {
+        $templates = NotifierBuilderModels::templatesTable();
         $table = $this->table('notifications-messages');
-        if ($table->exists()) {
-            $table->rename('notifications-templates');
+        if ($table->exists() && !$this->hasTable($templates)) {
+            $table->rename($templates);
             $table->save();
         }
 
-        $table = $this->table('notifications-events');
+        $table = $this->table($events = NotifierBuilderModels::eventsTable());
         if ($table->hasColumn('id_item')) {
             $this->changeItemStructure($table);
+            $topics = NotifierBuilderModels::topicsTable();
             $this->execute(
-                '
-                UPDATE `notifications-events` 
-                JOIN `notifications-topics` ON `notifications-events`.`id_topic` = `notifications-topics`.`id`
-                SET `notifications-events`.`target_type` = `notifications-topics`.`target`
-             '
+                "
+                UPDATE `$events` 
+                JOIN `$topics` ON `$events`.`id_topic` = `$topics`.`id`
+                SET `$events`.`target_type` = `$topics`.`target`
+             "
             );
         }
     }

@@ -2,7 +2,11 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   tests:
@@ -10,21 +14,51 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: ["8.4", "8.5"]
+        include:
+          - php: '8.3'
+            symfony: '6.4.*'
+          - php: '8.3'
+            symfony: '7.4.*'
+          - php: '8.4'
+            symfony: '7.4.*'
+          - php: '8.4'
+            symfony: '^8.0'
+          - php: '8.5'
+            symfony: '^8.0'
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_DATABASE: notifier_test
+          MARIADB_ROOT_PASSWORD: root
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-retries=10
+    env:
+      DB_HOST: 127.0.0.1
+      DB_DATABASE: notifier_test
+      DB_USERNAME: root
+      DB_PASSWORD: root
     steps:
-      - uses: actions/checkout@v4
-      - name: Set up PHP
-        uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php-version }}
-          extensions: intl, mysqli, xsl
-          coverage: none
+          php-version: ${{ matrix.php }}
+          extensions: intl, mysqli, pdo_mysql, xsl
           tools: composer:v2
-      - name: Validate Composer configuration
-        run: composer validate --strict
-      - name: Install dependencies
-        run: composer install --prefer-dist --no-interaction --no-progress
-      - name: Run tests
-        run: composer test
-      - name: Check formatting
-        run: composer lint
+          coverage: none
+      - run: composer update --no-interaction --prefer-dist --no-progress --with "symfony/console:${{ matrix.symfony }}" --with "symfony/notifier:${{ matrix.symfony }}" --with "symfony/mime:${{ matrix.symfony }}"
+      - run: composer test
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: intl, mysqli, xsl
+          tools: composer:v2
+          coverage: none
+      - run: composer validate --strict
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: composer lint

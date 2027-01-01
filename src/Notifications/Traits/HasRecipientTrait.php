@@ -38,7 +38,7 @@ trait HasRecipientTrait
     public function hasRecipient()
     {
         return is_object($this->recipient)
-            && in_array(RecipientTrait::class, Oop::uses($this->event));
+            && in_array(RecipientTrait::class, Oop::uses($this->recipient));
     }
 
     /**
@@ -57,7 +57,5 @@ trait HasRecipientTrait
         }
 
         return $notifiables;
-
-        return $this->getRecipient()->generateNotifiablesForEvent($this->getEvent());
     }
 }

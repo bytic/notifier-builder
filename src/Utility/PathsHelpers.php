@@ -62,6 +62,6 @@ class PathsHelpers
 
     public static function bundle($path = null): string
     {
-        return static::basePath() . '/src/Budle' . $path;
+        return static::basePath() . '/src/Bundle' . $path;
     }
 }

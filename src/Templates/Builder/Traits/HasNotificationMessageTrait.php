@@ -3,6 +3,7 @@
 namespace ByTIC\NotifierBuilder\Templates\Builder\Traits;
 
 use ByTIC\Notifier\Notifications\Notification;
+use ByTIC\NotifierBuilder\Exceptions\NotificationTemplateNotFoundException;
 use ByTIC\NotifierBuilder\Templates\Models\Template;
 use Nip\Records\AbstractModels\Record;
 
@@ -25,7 +26,7 @@ trait HasNotificationMessageTrait
      */
     public function generateEmailSubject()
     {
-        return $this->getNotificationTemplate()->getSubject();
+        return $this->requireNotificationTemplate()->getSubject();
     }
 
     /**
@@ -35,12 +36,18 @@ trait HasNotificationMessageTrait
      */
     protected function generateEmailContent()
     {
-        return $this->getNotificationTemplate()->getContent();
+        return $this->requireNotificationTemplate()->getContent();
     }
 
     public function getNotificationTemplate(): Template|Record|null
     {
         return $this->notificationTemplate;
+    }
+
+    protected function requireNotificationTemplate(): Template|Record
+    {
+        return $this->getNotificationTemplate()
+            ?? throw new NotificationTemplateNotFoundException('The notification has no template for its topic, recipient and channel. Add one in the administration, or with "notifier-builder:topics:sync".');
     }
 
     /**
