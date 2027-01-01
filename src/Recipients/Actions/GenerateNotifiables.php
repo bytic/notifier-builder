@@ -11,9 +11,6 @@ use ByTIC\NotifierBuilder\Recipients\Models\IsRecipientTrait;
 use ByTIC\NotifierBuilder\Recipients\Models\Recipient;
 use Nip\Records\AbstractModels\Record;
 
-/**
- *
- */
 class GenerateNotifiables
 {
     /**
@@ -26,13 +23,14 @@ class GenerateNotifiables
      */
     protected $recipient;
 
-    private $subject = null;
+    private $subject;
 
     public static function for($recipient, $event): self
     {
         $self = new self();
         $self->event = $event;
         $self->recipient = $recipient;
+
         return $self;
     }
 
@@ -66,13 +64,9 @@ class GenerateNotifiables
                 return [$notifiableModels];
             }
 
-            throw new \LogicException('Add the trait ' . Notifiable::class . ' to ' . get_debug_type($notifiableModels) . ', so that it can get notifications.');
+            throw new \LogicException('Add the trait '.Notifiable::class.' to '.get_debug_type($notifiableModels).', so that it can get notifications.');
         }
 
-        throw new NotificationRecipientModelNotFoundException(
-            'No model found in recipient '
-            . $this->recipient->getName()
-            . ($this->event ? ' from notification event [' . $this->event->id . ']' : '')
-        );
+        throw new NotificationRecipientModelNotFoundException('No model found in recipient '.$this->recipient->recipient.($this->event ? ' from notification event ['.$this->event->id.']' : ''));
     }
 }

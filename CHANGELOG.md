@@ -29,6 +29,7 @@
 - Ten events that failed kept all later ones from being sent, and a PHP error in one stopped the command.
 - An event whose record was deleted crashed. It is skipped now.
 - `SendByTopicRecipient` without an event crashed.
+- A recipient without a record ended the whole command, because its error message called a missing method.
 - The template of a channel other than e-mail was stored as the one for e-mail.
 - `hasRecipient()` looked at the event.
 - The statuses and the topic of a job used names that do not exist.
