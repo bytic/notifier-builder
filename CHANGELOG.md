@@ -1,6 +1,22 @@
 # Changelog
 
-## 2.1.0 - Unreleased
+## 2.2.0 - Unreleased
+
+### Added
+
+- `NotifierBuilder::addTopics()`: a package brings topics with their first texts, and the application changes them or
+  turns them off in `config/notifier-builder.php`.
+- `NotifierBuilder::deliver()` sends at once without storing an event, for values that only exist now.
+- A record can be its own recipient: `user` in the topics of `users`.
+- A recipient that has an `email` no longer needs the trait `Notifiable`.
+- The method `notificationMergeFields()` works without the interface, so that a trait can bring it.
+- The layout of the e-mails comes from the key `template` of `config/mail-templates.php`, with `bytic/mail-templates` 2.1.
+
+### Changed
+
+- `bytic/notifier` 2.2 is the lowest version.
+
+## 2.1.0 - 2027-01-01
 
 ### Added
 

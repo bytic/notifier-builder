@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ByTIC\NotifierBuilder\Templates\Builder\Traits;
 
+use Bytic\MailTemplates\MailTemplatesManager;
 use Bytic\MailTemplates\Resources\Templates\Ink\InkTemplate;
 use Bytic\MailTemplates\Templates\AbstractTemplate;
 
@@ -32,6 +33,11 @@ trait HasEmailTemplate
 
     protected function generateEmailTemplate(): AbstractTemplate
     {
+        // The template that the application chose, from bytic/mail-templates 2.1
+        if (method_exists(MailTemplatesManager::class, 'template')) {
+            return MailTemplatesManager::template();
+        }
+
         return new InkTemplate();
     }
 }

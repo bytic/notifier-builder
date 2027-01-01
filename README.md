@@ -62,10 +62,12 @@ use ByTIC\NotifierBuilder\NotifierBuilder;
 
 NotifierBuilder::fire($order, 'paid'); // the command sends it
 NotifierBuilder::send($order, 'paid'); // sends it now
+NotifierBuilder::deliver($user, 'recoverPassword'); // sends it now and stores nothing
 ```
 
 The record that gets the notification, here what `$order->getCustomer()` returns, uses the trait
-`ByTIC\Notifications\Notifiable`. The method can also return a list of records.
+`ByTIC\Notifications\Notifiable`, or has at least an `email`. The method can also return a list of records. A record can
+be its own recipient: `user` in the topics of `users`.
 
 ### Values in the texts
 
@@ -103,6 +105,35 @@ The values are plain text. They are escaped in the HTML of an e-mail.
 The key `channels` of the configuration names the channel of [bytic/notifier](https://github.com/bytic/notifier) for each
 one. By default, `email` is `emailDb`, which writes to the table of `bytic/mail-module`. Use `'email' => 'email'` to
 send at once without that package. `in_app` has no channel until you name one.
+
+### Topics of a package
+
+A package brings its topics in `boot()` of its service provider:
+
+```php
+NotifierBuilder::addTopics('hello', static fn () => [
+    'users' => ['registered' => ['user' => ['subject' => 'Welcome', 'content' => '<p>Hello {{user.name}}</p>']]],
+]);
+```
+
+The command creates them with those of the application. In `config/notifier-builder.php` the application changes only
+what it needs, or turns one off:
+
+```php
+'topics' => [
+    'users' => [
+        'registered' => ['user' => ['subject' => 'Welcome to our shop']],
+        'passwordChanged' => false,
+    ],
+],
+```
+
+This is for topics that are not in the database yet. After that, edit the texts in the administration.
+
+### The layout of the e-mails
+
+The e-mails use [bytic/mail-templates](https://github.com/bytic/mail-templates). Its settings hold the name, the logo and
+the links of the application, and its key `template` the class of another layout.
 
 ### A notification class of your own
 

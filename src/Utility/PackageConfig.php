@@ -6,6 +6,7 @@ namespace ByTIC\NotifierBuilder\Utility;
 
 use ByTIC\NotifierBuilder\Channels\Dto\ChannelsEnum;
 use ByTIC\NotifierBuilder\NotifierBuilderProvider;
+use ByTIC\NotifierBuilder\Topics\PackageTopics;
 
 /**
  * Class PackageConfig.
@@ -49,13 +50,13 @@ class PackageConfig extends \ByTIC\PackageBase\Utility\PackageConfig
     }
 
     /**
-     * The topics that the command notifier-builder:topics:sync creates.
+     * The topics that the command notifier-builder:topics:sync creates: those of the application and of its packages.
      *
      * @return array<string, array<string, mixed>>
      */
     public static function topics(): array
     {
-        return static::toArray(static::instance()->get('topics', []));
+        return PackageTopics::mergedWith(static::toArray(static::instance()->get('topics', [])));
     }
 
     private static function toArray($value): array

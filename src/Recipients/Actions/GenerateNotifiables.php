@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ByTIC\NotifierBuilder\Recipients\Actions;
 
 use ByTIC\Notifications\Notifiable;
+use ByTIC\Notifier\Recipients\OnDemandNotifiable;
 use ByTIC\NotifierBuilder\Events\Models\Event;
 use ByTIC\NotifierBuilder\Exceptions\NotificationRecipientModelNotFoundException;
 use ByTIC\NotifierBuilder\Recipients\Models\IsRecipientTrait;
@@ -62,6 +63,13 @@ class GenerateNotifiables
             }
             if (is_object($notifiableModels) && method_exists($notifiableModels, 'routeNotificationFor')) {
                 return [$notifiableModels];
+            }
+
+            if ($notifiableModels instanceof Record && !empty($notifiableModels->email)) {
+                return [new OnDemandNotifiable(
+                    (string) $notifiableModels->email,
+                    (string) ($notifiableModels->phone_number ?? '')
+                )];
             }
 
             throw new \LogicException('Add the trait '.Notifiable::class.' to '.get_debug_type($notifiableModels).', so that it can get notifications.');

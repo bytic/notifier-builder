@@ -43,10 +43,26 @@ class GenerateRecipients
     {
         $method = $this->generateRecipientGetterMethod($this->recipient->getRecipient());
         if ($this->subject instanceof Record) {
+            if ($this->isTheSubject($method)) {
+                return $this->subject;
+            }
+
             return $this->subject->$method();
         }
 
         return null;
+    }
+
+    /**
+     * A notification about a user can go to that user: the recipient "user" of the topic "users".
+     */
+    private function isTheSubject(string $method): bool
+    {
+        $manager = $this->subject->getManager();
+
+        return $method === static::generateRecipientGetterMethod($manager->getMorphName())
+            && !method_exists($this->subject, $method)
+            && !$manager->hasRelation(substr($method, 3));
     }
 
     /**
