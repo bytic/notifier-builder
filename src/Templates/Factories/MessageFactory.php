@@ -7,15 +7,8 @@ namespace ByTIC\NotifierBuilder\Templates\Factories;
 use ByTIC\NotifierBuilder\Utility\NotifierBuilderModels;
 use Nip\Records\AbstractModels\Record;
 
-/**
- *
- */
 class MessageFactory
 {
-    /**
-     * @param $data
-     * @return Record
-     */
     public static function create($data = []): Record
     {
         $model = NotifierBuilderModels::messages()->getNewRecord();

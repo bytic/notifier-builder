@@ -34,9 +34,6 @@ trait EventsTrait
         $this->belongsTo('Topic', ['class' => get_class(NotifierBuilderModels::topics()), 'fk' => 'id_topic']);
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected function injectParams(&$params = [])
     {
         $params['order'][] = ['id', 'ASC'];
@@ -54,7 +51,7 @@ trait EventsTrait
      */
     public function getStatusItemsDirectory()
     {
-        return __DIR__ . DIRECTORY_SEPARATOR . 'Statuses';
+        return __DIR__.DIRECTORY_SEPARATOR.'Statuses';
     }
 
     /**
@@ -62,6 +59,6 @@ trait EventsTrait
      */
     public function getStatusItemsRootNamespace()
     {
-        return __NAMESPACE__ . '\Statuses\\';
+        return __NAMESPACE__.'\Statuses\\';
     }
 }

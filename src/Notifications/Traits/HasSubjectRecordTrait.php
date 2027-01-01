@@ -14,7 +14,7 @@ trait HasSubjectRecordTrait
     /**
      * @var ?Record
      */
-    protected $subjectRecord = null;
+    protected $subjectRecord;
 
     /**
      * @return bool

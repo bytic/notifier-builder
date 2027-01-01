@@ -8,6 +8,7 @@ use ByTIC\NotifierBuilder\Events\Models\EventTrait;
 use ByTIC\NotifierBuilder\Exceptions\NotificationModelNotFoundException;
 use ByTIC\NotifierBuilder\Exceptions\NotificationRecipientModelNotFoundException;
 use ByTIC\NotifierBuilder\Notifications\Actions\SendByTopicRecipient;
+use ByTIC\NotifierBuilder\Notifications\Delivery;
 use ByTIC\NotifierBuilder\Recipients\Models\RecipientTrait;
 
 /**
@@ -20,7 +21,7 @@ class EventDispatcher
      */
     protected $event;
 
-    protected $recipients = null;
+    protected $recipients;
 
     /**
      * EventDispatcher constructor.
@@ -33,8 +34,6 @@ class EventDispatcher
     }
 
     /**
-     * @param $event
-     *
      * @return EventDispatcher
      */
     public static function create($event)
@@ -51,23 +50,30 @@ class EventDispatcher
     public function dispatch()
     {
         $recipients = $this->getRecipients();
+        $delivery = new Delivery();
         foreach ($recipients as $recipient) {
-            $this->dispatchForRecipient($recipient);
+            if (true === $recipient->isActive()) {
+                $delivery->attempt(fn () => $this->dispatchForRecipient($recipient));
+            }
         }
+        $delivery->finish();
     }
 
     /**
      * @param RecipientTrait $recipient
+     *
+     * @return int How many notifications were sent
      *
      * @throws NotificationModelNotFoundException
      * @throws NotificationRecipientModelNotFoundException
      */
     public function dispatchForRecipient($recipient)
     {
-        if ($recipient->isActive() !== true) {
-            return;
+        if (true !== $recipient->isActive()) {
+            return 0;
         }
-        SendByTopicRecipient::fromEvent($this->getEvent())
+
+        return SendByTopicRecipient::fromEvent($this->getEvent())
             ->withRecipient($recipient)
             ->send();
     }
@@ -97,9 +103,6 @@ class EventDispatcher
         $this->setRecipients($this->getEvent()->getRecipients());
     }
 
-    /**
-     * @param mixed $recipients
-     */
     public function setRecipients($recipients)
     {
         $this->recipients = $recipients;

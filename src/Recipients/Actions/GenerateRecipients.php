@@ -9,18 +9,14 @@ use ByTIC\NotifierBuilder\Exceptions\NotificationModelNotFoundException;
 use ByTIC\NotifierBuilder\Recipients\Models\Recipient;
 use Nip\Records\Record;
 
-/**
- *
- */
 class GenerateRecipients
 {
     protected $subject;
     protected Recipient $recipient;
 
     /**
-     * @param $recipient
-     * @param Event $event
      * @return static
+     *
      * @throws NotificationModelNotFoundException
      */
     public static function forEvent($recipient, Event $event): self
@@ -29,8 +25,6 @@ class GenerateRecipients
     }
 
     /**
-     * @param Recipient $recipient
-     * @param $subject
      * @return static
      */
     public static function forSubject(Recipient $recipient, $subject): self
@@ -38,6 +32,7 @@ class GenerateRecipients
         $self = new self();
         $self->subject = $subject;
         $self->recipient = $recipient;
+
         return $self;
     }
 
@@ -50,6 +45,7 @@ class GenerateRecipients
         if ($this->subject instanceof Record) {
             return $this->subject->$method();
         }
+
         return null;
     }
 
@@ -58,6 +54,6 @@ class GenerateRecipients
      */
     public static function generateRecipientGetterMethod($name): string
     {
-        return 'get' . inflector()->singularize(inflector()->classify($name));
+        return 'get'.inflector()->singularize(inflector()->classify($name));
     }
 }

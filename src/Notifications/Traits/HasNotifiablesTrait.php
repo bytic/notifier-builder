@@ -12,7 +12,7 @@ trait HasNotifiablesTrait
 {
     /**
      * @param Recipient|RecipientTrait $recipient
-     * @param Event|EventTrait $event
+     * @param Event|EventTrait         $event
      *
      * @return Notifiable[]
      */

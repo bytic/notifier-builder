@@ -9,9 +9,6 @@ use Bytic\Actions\Behaviours\Entities\HasRepository;
 use ByTIC\NotifierBuilder\Utility\NotifierBuilderModels;
 use Nip\Records\AbstractModels\RecordManager;
 
-/**
- *
- */
 abstract class AbstractAction extends Action
 {
     use HasRepository;
@@ -21,4 +18,3 @@ abstract class AbstractAction extends Action
         return NotifierBuilderModels::topics();
     }
 }
-

@@ -8,7 +8,6 @@ use ByTIC\NotifierBuilder\Templates\Actions\Find\FindAbstract;
 use ByTIC\NotifierBuilder\Templates\Actions\Find\FindOrCreateTemplatesByParents;
 use ByTIC\NotifierBuilder\Templates\Models\TemplatesTrait as Messages;
 use ByTIC\NotifierBuilder\Templates\Models\TemplateTrait as Message;
-use Exception;
 
 /**
  * Trait HasNotificationMessage.
@@ -21,7 +20,7 @@ trait HasNotificationMessage
      * @var Message[]
      */
     protected $notificationMessage = [
-        'email' => null
+        'email' => null,
     ];
 
     /**
@@ -54,6 +53,7 @@ trait HasNotificationMessage
     public function hasNotificationMessage($channel = null)
     {
         $channel = $channel ?: 'email';
+
         return is_object($this->getNotificationMessage($channel));
     }
 
@@ -64,7 +64,7 @@ trait HasNotificationMessage
      */
     protected function initNotificationMessage($channel)
     {
-        $this->setNotificationMessage($this->generateNotificationMessage($channel));
+        $this->setNotificationMessage($this->generateNotificationMessage($channel), $channel);
     }
 
     /**
@@ -82,17 +82,16 @@ trait HasNotificationMessage
     }
 
     /**
-     * @param string|null $channel
-     * @return FindAbstract
-     * @throws Exception
+     * @throws \Exception
      */
     protected function generateNotificationMessageFinder(?string $channel): FindAbstract
     {
         $topic = $this->getTopic();
         $topic = $topic ?: ($this->hasEvent() ? $this->getEvent()->getTopic() : null);
         if (!is_object($topic)) {
-            throw new Exception('Topic is not set');
+            throw new \Exception('Topic is not set');
         }
+
         return FindOrCreateTemplatesByParents::for(
             $topic,
             $this->getRecipientName(),

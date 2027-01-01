@@ -11,9 +11,6 @@ class OrgSupportersNotification extends Notification
 {
     public $param;
 
-    /**
-     * {@inheritdoc}
-     */
     public function __construct($param = null)
     {
         $this->param = $param;

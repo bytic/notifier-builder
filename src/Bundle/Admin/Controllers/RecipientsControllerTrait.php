@@ -37,11 +37,17 @@ trait RecipientsControllerTrait
 
         $this->payload()->with(
             [
+                'modelManager' => $this->getModelManager(),
                 'item' => $item,
                 'templates' => $templates,
                 'channels' => $channels,
                 'topic' => $topic,
             ]
         );
+    }
+
+    protected function generateModelName(): string
+    {
+        return get_class(NotifierBuilderModels::recipients());
     }
 }

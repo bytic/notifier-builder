@@ -28,13 +28,10 @@ trait TopicTrait
      */
     public function getName()
     {
-        return $this->target . '::' . $this->trigger;
+        return $this->target.'::'.$this->trigger;
     }
 
     /**
-     * @param $model
-     * @param $trigger
-     *
      * @return Event
      */
     public function fireEvent($model)
@@ -50,9 +47,6 @@ trait TopicTrait
         return $this->trigger;
     }
 
-    /**
-     * @return string|null
-     */
     public function getTarget(): ?string
     {
         return $this->target;

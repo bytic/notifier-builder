@@ -7,9 +7,6 @@ namespace ByTIC\NotifierBuilder\Templates\Actions\Find;
 use ByTIC\NotifierBuilder\Templates\Models\TemplateTrait;
 use Nip\Records\AbstractModels\Record;
 
-/**
- *
- */
 class FindOrCreateTemplatesByParents extends FindOrCreateTemplates
 {
     protected array $parents = [];
@@ -19,19 +16,17 @@ class FindOrCreateTemplatesByParents extends FindOrCreateTemplates
     public function withParents(array $parents): self
     {
         $this->parents = $parents;
+
         return $this;
     }
 
     public function searchGlobal($searchGlobal): self
     {
         $this->searchGlobal = $searchGlobal;
+
         return $this;
     }
 
-    /**
-     * @param array $data
-     * @return array
-     */
     protected function createMessageData(array $data = []): array
     {
         $parentId = array_key_first($this->parents);
@@ -71,20 +66,16 @@ class FindOrCreateTemplatesByParents extends FindOrCreateTemplates
                 return $message;
             }
         }
+
         return $this->getDefault();
     }
 
-    /**
-     * @param $type
-     * @param $id
-     * @param $params
-     * @return TemplateTrait|Record|null
-     */
     protected function findByParents($type, $id, $params = null): TemplateTrait|Record|null
     {
         $params = $params ?? $this->findParams();
-        $params['where'][] = $type === null ? ['`parent_type` IS NULL'] : ['`parent_type` = ?', $type];
-        $params['where'][] = $id === null ? ['`parent_id` IS NULL'] : ['`parent_id` = ?', $id];
+        $params['where'][] = null === $type ? ['`parent_type` IS NULL'] : ['`parent_type` = ?', $type];
+        $params['where'][] = null === $id ? ['`parent_id` IS NULL'] : ['`parent_id` = ?', $id];
+
         return $this->findOneByParams($params);
     }
 }

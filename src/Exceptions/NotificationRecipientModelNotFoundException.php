@@ -2,11 +2,9 @@
 
 namespace ByTIC\NotifierBuilder\Exceptions;
 
-use Exception;
-
 /**
  * Class NotificationRecipientModelNotFoundException.
  */
-class NotificationRecipientModelNotFoundException extends Exception
+class NotificationRecipientModelNotFoundException extends \Exception
 {
 }

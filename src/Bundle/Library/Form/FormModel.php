@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace ByTIC\NotifierBuilder\Bundle\Library\Form;
 
-/**
- *
- */
 abstract class FormModel extends \Nip\Form\FormModel
 {
     public function initialize()
@@ -22,9 +19,6 @@ abstract class FormModel extends \Nip\Form\FormModel
         $this->addClass('row-mb-3');
     }
 
-    /**
-     * {@inheritDoc}
-     */
     public function submited()
     {
         if (false === parent::submited()) {

@@ -2,8 +2,8 @@
 
 namespace ByTIC\NotifierBuilder\Utility;
 
-use ByTIC\NotifierBuilder\Jobs\Models\Jobs;
 use ByTIC\NotifierBuilder\Events\Models\Events;
+use ByTIC\NotifierBuilder\Jobs\Models\Jobs;
 use ByTIC\NotifierBuilder\NotifierBuilderProvider;
 use ByTIC\NotifierBuilder\Recipients\Models\Recipients;
 use ByTIC\NotifierBuilder\Templates\Models\Templates;
@@ -36,8 +36,6 @@ class NotifierBuilderModels extends ModelFinder
         return static::getModels(self::EVENTS, Events::class);
     }
 
-    /**
-     */
     public static function eventsTable()
     {
         return static::getTable(self::EVENTS, Events::TABLE);
@@ -45,6 +43,7 @@ class NotifierBuilderModels extends ModelFinder
 
     /**
      * @return RecordManager|Templates
+     *
      * @deprecated use templates() instead
      */
     public static function messages()
@@ -54,6 +53,7 @@ class NotifierBuilderModels extends ModelFinder
 
     /**
      * @return mixed|string
+     *
      * @deprecated use templatesTable() instead
      */
     public static function messagesTable()

@@ -9,7 +9,6 @@ use ByTIC\NotifierBuilder\Events\Models\Event;
 
 class CreateEventByTargetTopic extends AbstractAction
 {
-
     protected $topic;
     protected $target;
 
@@ -18,6 +17,7 @@ class CreateEventByTargetTopic extends AbstractAction
         $return = new static();
         $return->target = $target;
         $return->topic = $topic;
+
         return $return;
     }
 
@@ -29,7 +29,7 @@ class CreateEventByTargetTopic extends AbstractAction
         $event->populateFromTopic($this->topic);
         $event->populateFromModel($this->target);
         $event->save();
+
         return $event;
     }
 }
-

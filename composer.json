@@ -1,9 +1,14 @@
 {
   "name": "bytic/notifier-builder",
-  "description": "notifier builder module for bytic library",
+  "description": "Notifications whose topics, recipients and texts are edited in the administration of a bytic application",
   "license": "MIT",
   "type": "library",
-  "keywords": [],
+  "keywords": [
+    "bytic",
+    "notifications",
+    "notifier",
+    "templates"
+  ],
   "authors": [
     {
       "name": "Gabriel Solomon",
@@ -13,32 +18,48 @@
   "homepage": "https://github.com/bytic/notifier-builder",
   "require": {
     "php": "^8.1",
+    "bytic/actions": "^1.0|^2.0|dev-main",
     "bytic/console": "^1.0|^2.0",
+    "bytic/container": "^1.0|^2.0",
+    "bytic/data-objects": "^1.0|^2.0",
+    "bytic/event-dispatcher": "^1.0|^2.0",
+    "bytic/inflector": "^1.0|^2.0",
     "bytic/mail-templates": "^1.0|^2.0",
+    "bytic/memoize": "^1.0|^2.0",
     "bytic/models-smart-properties": "^1.0|^2.0",
-    "bytic/notifier": "^1.0|^2.0",
-    "bytic/orm": "^0.9 || ^1.0|^2.0",
-    "bytic/orm-behaviors": "^0.9 || ^1.0|^2.0",
-    "bytic/orm-filters": "^0.9 || ^1.0|^2.0",
+    "bytic/notifier": "^2.1",
+    "bytic/orm": "^1.0|^2.0",
+    "bytic/orm-behaviors": "^1.0|^2.0",
+    "bytic/orm-filters": "^1.0|^2.0",
     "bytic/package-base": "^1.0|^2.0",
-    "bytic/translation": "^0.9 || ^1.0|^2.0",
-    "symfony/console": "^6.4|^7.0|^8.0"
+    "bytic/translation": "^1.0|^2.0",
+    "bytic/utility": "^1.0|^2.0",
+    "psr/log": "^1.0|^2.0|^3.0",
+    "symfony/console": "^6.4|^7.0|^8.0",
+    "symfony/mime": "^6.4|^7.0|^8.0",
+    "symfony/notifier": "^6.4|^7.0|^8.0"
   },
   "require-dev": {
-    "bytic/actions": "dev-main || ^1.0 || ^2.0",
     "bytic/admin-base": "^1.0|^2.0",
-    "bytic/application": "^1.0 || ^2.0",
-    "bytic/controllers": "^1.0 || ^2.0",
-    "bytic/controllers-extra": "^1.0 || ^2.0",
-    "bytic/dispatcher": "^1.0 || ^2.0",
-    "bytic/form": "^1.0||^2.0",
+    "bytic/application": "^1.0|^2.0",
+    "bytic/controllers": "^1.0|^2.0",
+    "bytic/controllers-extra": "^1.0|^2.0",
+    "bytic/dispatcher": "^1.0|^2.0",
+    "bytic/form": "^1.0|^2.0",
+    "bytic/mail-module": "^1.0|^2.0",
     "bytic/migrations": "^0.13",
-    "bytic/router": "^1.0 || ^2.0",
+    "bytic/router": "^1.0|^2.0",
     "bytic/staging": "^1.0|^2.0",
     "friendsofphp/php-cs-fixer": "^3.0",
     "mockery/mockery": "^1.6",
-    "phpunit/phpunit": "^13.0",
+    "phpunit/phpunit": "^12.5|^13.0",
     "symfony/cache": "^6.4|^7.0|^8.0"
+  },
+  "suggest": {
+    "bytic/admin-base": "The pages for topics, recipients and templates in the administration",
+    "bytic/mail-module": "The table of e-mails that notifications are written to",
+    "bytic/migrations": "Creates the tables of this package",
+    "bytic/scheduler": "Runs the command notifier-builder:events:send every minute"
   },
   "autoload": {
     "classmap": [
@@ -56,10 +77,15 @@
   },
   "config": {
     "sort-packages": true,
-    "allow-plugins": {}
+    "allow-plugins": {
+      "bytic/phpqatools": true,
+      "php-http/discovery": true
+    }
   },
   "scripts": {
     "test": "phpunit",
     "lint": "php-cs-fixer fix --dry-run --diff"
-  }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
 }

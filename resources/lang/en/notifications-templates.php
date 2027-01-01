@@ -10,4 +10,5 @@ return [
     'notifications-templates.messages.delete' => 'Message deleted.',
     'notifications-templates.messages.update' => 'Message updated.',
     'notifications-templates.messages.edit' => 'Edit message.',
+    'notifications-templates.messages.dnx' => 'There are no messages.',
 ];

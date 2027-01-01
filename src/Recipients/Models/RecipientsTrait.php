@@ -46,11 +46,6 @@ trait RecipientsTrait
         return $model->getManager()->getController();
     }
 
-    /**
-     * @param $name
-     *
-     * @return mixed
-     */
     public static function getRecipientManager($name)
     {
         return ModelLocator::get($name);
@@ -74,7 +69,7 @@ trait RecipientsTrait
      */
     public function getTypesDirectory()
     {
-        return __DIR__ . DIRECTORY_SEPARATOR . 'Types';
+        return __DIR__.DIRECTORY_SEPARATOR.'Types';
     }
 
     /**
@@ -82,6 +77,6 @@ trait RecipientsTrait
      */
     public function getTypeNamespace()
     {
-        return __NAMESPACE__ . '\Types\\';
+        return __NAMESPACE__.'\Types\\';
     }
 }

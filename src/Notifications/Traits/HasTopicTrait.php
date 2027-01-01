@@ -16,7 +16,7 @@ trait HasTopicTrait
     /**
      * @var ?Topic
      */
-    protected $topic = null;
+    protected $topic;
 
     /**
      * @return ?Topic

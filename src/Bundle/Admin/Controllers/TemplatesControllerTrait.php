@@ -18,19 +18,38 @@ use Nip\Records\AbstractModels\Record;
  */
 trait TemplatesControllerTrait
 {
+    use AbstractControllerTrait;
+
     public function view()
     {
-        parent::view();
+        if (method_exists(parent::class, 'view')) {
+            parent::view();
+        }
 
         $item = $this->getModelFromRequest();
+        if (!method_exists(parent::class, 'view')) {
+            $form = $this->getModelForm($item, 'view');
+            $form->addHidden('_token');
+            $form->getElement('_token')->setValue(
+                app('security.csrf.token_manager')->getToken('notification-template')->getValue()
+            );
+            if ($form->submited()) {
+                $this->denyInvalidCsrfToken('notification-template');
+            }
+            if ($form->execute()) {
+                $this->redirect($item->getURL());
+            }
+            $this->payload()->with(['form' => $form]);
+        }
         $recipient = $item->getNotificationRecipient();
 
         $notification = NotificationFactory::createFromRecipient($recipient);
         $notification->setNotificationMessage($item);
         $this->payload()->with(
             [
+                'modelManager' => $this->getModelManager(),
                 'item' => $item,
-                'nMergeFields' => $notification->generateMessageBuilder()->getMergeFields()
+                'nMergeFields' => $notification->generateMessageBuilder()->getMergeFields(),
             ]
         );
     }
@@ -40,9 +59,6 @@ trait TemplatesControllerTrait
         return DetailsForm::class;
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected function generateModelName(): string
     {
         return get_class(NotifierBuilderModels::templates());
@@ -50,6 +66,7 @@ trait TemplatesControllerTrait
 
     /**
      * @param Template $item
+     *
      * @return bool
      */
     protected function checkItemAccess($item)
@@ -63,6 +80,7 @@ trait TemplatesControllerTrait
                 return false;
             }
         }
+
         return parent::checkItemAccess($item);
     }
 

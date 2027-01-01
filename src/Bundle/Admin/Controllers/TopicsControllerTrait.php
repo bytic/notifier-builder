@@ -12,20 +12,20 @@ use ByTIC\NotifierBuilder\Utility\NotifierBuilderModels;
  */
 trait TopicsControllerTrait
 {
+    use AbstractControllerTrait;
+
     public function view()
     {
         $item = $this->getModelFromRequest();
         $this->payload()->with(
             [
+                'modelManager' => $this->getModelManager(),
                 'item' => $item,
-                'recipients' => $item->getRecipients()
+                'recipients' => $item->getRecipients(),
             ]
         );
     }
 
-    /**
-     * {@inheritDoc}
-     */
     protected function generateModelName(): string
     {
         return get_class(NotifierBuilderModels::topics());

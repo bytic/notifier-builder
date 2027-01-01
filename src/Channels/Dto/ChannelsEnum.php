@@ -1,11 +1,9 @@
 <?php
+
 declare(strict_types=1);
 
 namespace ByTIC\NotifierBuilder\Channels\Dto;
 
-/**
- *
- */
 enum ChannelsEnum: string
 {
     case EMAIL = 'email';
@@ -16,7 +14,7 @@ enum ChannelsEnum: string
     public static function all(): array
     {
         return array_map(
-            fn(self $case) => $case->value,
+            fn (self $case) => $case->value,
             self::cases()
         );
     }

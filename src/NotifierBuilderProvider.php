@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ByTIC\NotifierBuilder;
 
 use ByTIC\NotifierBuilder\Console\Commands\EventsSend;
+use ByTIC\NotifierBuilder\Console\Commands\TopicsSync;
 use ByTIC\NotifierBuilder\Utility\PackageConfig;
 use ByTIC\NotifierBuilder\Utility\PathsHelpers;
 use ByTIC\PackageBase\BaseBootableServiceProvider;
@@ -19,7 +20,7 @@ class NotifierBuilderProvider extends BaseBootableServiceProvider
     public function migrations(): ?string
     {
         if (PackageConfig::shouldRunMigrations()) {
-            return dirname(__DIR__) . '/migrations/';
+            return dirname(__DIR__).'/migrations/';
         }
 
         return null;
@@ -33,7 +34,8 @@ class NotifierBuilderProvider extends BaseBootableServiceProvider
     protected function registerCommands()
     {
         $this->commands(
-            EventsSend::class
+            EventsSend::class,
+            TopicsSync::class
         );
     }
 }
